@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfil profissional — Kleber Nascimento · Telecom, Infraestrutura e Data Center</title>
+<meta name="description" content="Perfil profissional completo de Kleber Nascimento: 21+ anos em operadoras Tier-1, do campo e do NOC à gestão de programas, arquitetura de soluções e pré-vendas. Trajetória, casos documentados e mapa de competências.">
+<link rel="canonical" href="https://kleber1011.github.io/perfil/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Perfil profissional — Kleber Nascimento">
+<meta property="og:description" content="21+ anos em operadoras Tier-1: campo, NOC, OSS/BSS, programas de infraestrutura, data center e pré-vendas. Trajetória e casos documentados.">
+<meta property="og:url" content="https://kleber1011.github.io/perfil/">
+<meta property="og:image" content="https://kleber1011.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perfil profissional — Kleber Nascimento">
+<meta name="twitter:description" content="21+ anos em operadoras Tier-1: campo, NOC, OSS/BSS, programas de infraestrutura, data center e pré-vendas.">
+<meta name="twitter:image" content="https://kleber1011.github.io/assets/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1419; --ink-2:#1A2129; --muted:#56616B; --muted-2:#7A848C;
+    --paper:#FBFAF7; --paper-2:#F1EEE7; --rule:#DAD5CA;
+    --on-dark:#ECEAE5; --on-dark-dim:#A1A9AE; --line-dark:#27313A;
+    --teal:#1F7A7A; --teal-bright:#3AA9A9; --alert:#B23A55;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink-2);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:16px;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  @media(max-width:620px){.wrap{padding:0 20px;}}
+
+  /* NAV (igual ao restante do site) */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(14,20,25,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-dark);}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--on-dark);}
+  .brand span{color:var(--teal-bright);}
+  .navlinks{display:flex;gap:28px;}
+  .navlinks a{font-size:13.5px;color:var(--on-dark-dim);font-weight:500;letter-spacing:.01em;}
+  .navlinks a:hover,.navlinks a[aria-current]{color:var(--on-dark);}
+  .navtoggle{display:none;background:none;border:0;color:var(--on-dark);font-size:22px;cursor:pointer;}
+  @media(max-width:820px){.navlinks{display:none;}.navlinks.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--ink);padding:18px 32px;gap:16px;border-bottom:1px solid var(--line-dark);}.navtoggle{display:block;}}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--on-dark);padding:80px 0 72px;}
+  .crumb{font-size:13px;color:var(--on-dark-dim);margin-bottom:28px;}
+  .crumb a{color:var(--teal-bright);}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-bright);font-weight:600;margin-bottom:18px;}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px;}
+  .hero .role{font-size:clamp(16px,2vw,19px);color:var(--teal-bright);font-weight:500;margin-bottom:28px;}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px;}}
+  .hero p{font-size:16.5px;line-height:1.75;color:var(--on-dark);max-width:66ch;margin-bottom:14px;}
+  .hero p.dim{color:var(--on-dark-dim);}
+  .glance{border:1px solid var(--line-dark);padding:24px 24px 18px;background:#121A22;}
+  .glance h2{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);font-weight:700;margin-bottom:14px;}
+  .glance dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px;}
+  .glance dt{font-family:var(--serif);font-size:20px;color:var(--teal-bright);line-height:1.2;}
+  .glance dd{color:var(--on-dark-dim);line-height:1.45;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;}
+  .btn{display:inline-block;font-size:14px;font-weight:600;padding:11px 20px;border-radius:2px;border:1px solid var(--line-dark);color:var(--on-dark);white-space:nowrap;}
+  .btn:hover{background:var(--line-dark);}
+  .btn.solid{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .btn.solid:hover{background:var(--teal-bright);}
+
+  /* ÍNDICE DA PÁGINA */
+  .toc{background:var(--paper-2);border-bottom:1px solid var(--rule);}
+  .toc .wrap{display:flex;gap:8px 22px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px;font-size:13.5px;}
+  .toc a{color:var(--teal);font-weight:600;}
+  .toc a:hover{text-decoration:underline;text-underline-offset:3px;}
+
+  /* SEÇÕES */
+  section{padding:76px 0;}
+  section.alt{background:var(--paper-2);}
+  .sec-num{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+  .sec-num::after{content:"";flex:0 0 56px;height:1px;background:var(--teal);}
+  .sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;line-height:1.15;color:var(--ink);margin-bottom:14px;max-width:30ch;}
+  .sec-intro{font-size:16.5px;color:var(--muted);max-width:72ch;margin-bottom:40px;line-height:1.7;}
+
+  /* LINHA DO TEMPO */
+  .tl{display:grid;gap:0;}
+  .job{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:34px 0;border-top:1px solid var(--rule);}
+  .job:first-child{border-top:2px solid var(--teal);}
+  @media(max-width:820px){.job{grid-template-columns:1fr;gap:10px;padding:28px 0;}}
+  .job .when{font-size:13.5px;color:var(--muted);line-height:1.5;}
+  .job .when b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink);margin-bottom:4px;}
+  .job h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,24px);color:var(--ink);line-height:1.25;margin-bottom:4px;}
+  .job .org{font-size:14.5px;color:var(--teal);font-weight:600;margin-bottom:12px;}
+  .job .note{font-size:13px;color:var(--muted-2);font-style:italic;margin-bottom:14px;}
+  .job p{max-width:76ch;margin-bottom:12px;color:var(--ink-2);}
+  .job h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:18px 0 8px;}
+  .job ul{list-style:none;max-width:80ch;}
+  .job li{position:relative;padding:0 0 9px 20px;}
+  .job li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;background:var(--teal);border-radius:1px;}
+  .job li b{color:var(--ink);font-weight:600;}
+
+  /* CASOS */
+  .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+  @media(max-width:900px){.cases{grid-template-columns:1fr;}}
+  .case{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);padding:26px 26px 22px;}
+  .case.wide{grid-column:1/-1;}
+  .case .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:8px;}
+  .case h3{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--ink);line-height:1.25;margin-bottom:14px;}
+  .case dl{display:grid;gap:10px;}
+  .case dt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:700;}
+  .case dd{font-size:15px;color:var(--ink-2);line-height:1.65;}
+  .case dd.terms{font-size:13.5px;color:var(--muted);}
+  .case .group{margin-top:6px;}
+
+  /* TABELA DE EQUIVALÊNCIAS */
+  .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--rule);font-size:15px;}
+  .tbl th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark);background:var(--ink);padding:12px 16px;font-weight:600;}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--rule);vertical-align:top;}
+  .tbl td:first-child{font-weight:600;color:var(--ink);width:34%;}
+  .tbl a{color:var(--teal);font-weight:600;}
+  @media(max-width:640px){.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%!important;}.tbl thead{display:none;}.tbl tr{border-top:1px solid var(--rule);padding:8px 0;}.tbl td{border:0;padding:4px 16px;}}
+
+  /* FORMAÇÃO */
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;}
+  @media(max-width:900px){.cols{grid-template-columns:1fr;}}
+  .box{background:#fff;border:1px solid var(--rule);padding:24px;}
+  .box h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px;}
+  .box ul{list-style:none;}
+  .box li{padding:7px 0;border-top:1px solid var(--paper-2);font-size:14.5px;}
+  .box li:first-child{border-top:0;}
+  .box li span{display:block;font-size:12.5px;color:var(--muted);}
+
+  .disclaimer{border-left:3px solid var(--teal);background:#fff;padding:20px 24px;font-size:14.5px;color:var(--muted);max-width:90ch;}
+  .disclaimer b{color:var(--ink);}
+
+  footer{background:#0A0F13;color:var(--on-dark-dim);font-size:12.5px;padding:30px 0;border-top:1px solid var(--line-dark);}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer b{color:var(--on-dark);}
+  footer .et{color:var(--teal-bright);}
+
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--teal-bright);color:var(--ink);padding:10px 16px;font-weight:700;font-size:14px;border-radius:2px;}
+  .skip:focus{top:12px;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--teal-bright);outline-offset:3px;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  @media print{
+    nav.top,.skip,.toc,.cta,footer{display:none!important;}
+    body{font-size:11pt;background:#fff;}
+    .hero{background:#fff;color:#000;padding:0 0 18px;}
+    .hero p,.hero p.dim,.glance dd{color:#222;}
+    .glance{background:#fff;border-color:#bbb;}
+    section{padding:22px 0;} section.alt{background:#fff;}
+    .job,.case,.box{break-inside:avoid;}
+    .cases{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<nav class="top" aria-label="Menu principal">
+  <div class="wrap">
+    <a href="../" class="brand">Kleber Nascimento<span>.</span></a>
+    <button class="navtoggle" id="navtoggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nl">≡</button>
+    <div class="navlinks" id="nl">
+      <a href="./" aria-current="page">Perfil</a>
+      <a href="../#fase-zero">Fase Zero</a>
+      <a href="../#insights">Insights</a>
+      <a href="../#estudos">Estudos</a>
+      <a href="../#cases">Cases</a>
+      <a href="../#servicos">Serviços</a>
+      <a href="../#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+<!-- ================= APRESENTAÇÃO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Trilha de navegação"><a href="../">Início</a> › <span aria-current="page">Perfil profissional</span></nav>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Perfil profissional completo</div>
+        <h1>Kleber Alexandre Barros Nascimento</h1>
+        <div class="role">Arquiteto de Soluções · Technical Program Manager · Pré-Vendas — Telecom, Infraestrutura e Data Center</div>
+        <p>São 21 anos em operadoras Tier-1, construídos de baixo para cima: cinco anos em campo, dentro de centrais e PoPs; NOC e liderança técnica de migração crítica; mais de dez anos na Vivo (Telefônica Brasil) entre operações, OSS/BSS e programas de infraestrutura; pré-vendas em rede neutra na V.tal; docência em redes, cloud e segurança; e hoje consultoria própria pela EveryThinks.</p>
+        <p>Esta página reúne, sem limite de espaço, a trajetória e os casos que sustentam o meu currículo e o meu LinkedIn. Cada caso segue a mesma ordem: o contexto, o que eu fiz, o resultado e os termos de mercado que ele responde.</p>
+        <p class="dim">Arujá, São Paulo · Português nativo · Inglês avançado · Espanhol intermediário</p>
+        <div class="cta">
+          <a class="btn solid" href="#trajetoria">Ver a trajetória</a>
+          <a class="btn" href="#casos">Ver os casos</a>
+          <a class="btn" href="https://www.linkedin.com/in/kleber-alexandre-barros-nascimento-0abb5424/" target="_blank" rel="noopener" data-goatcounter-click="perfil-linkedin">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="glance" aria-label="Em resumo">
+        <h2>Em números</h2>
+        <dl>
+          <dt>1.878</dt><dd>centrais no programa de expansão da transmissão, com 8 instaladoras sob 5 contratos</dd>
+          <dt>4–6×</dt><dd>ritmo de implantação: de 20–30 para cerca de 120 instalações por mês</dd>
+          <dt>R$13,6M</dt><dd>de CAPEX preservados no mesmo programa</dd>
+          <dt>−76%</dt><dd>tempo de ativação com a automação do provisionamento (50 → 12 min)</dd>
+          <dt>261</dt><dd>pedidos B2B analisados em 3 dias na prova de conceito do GodsEye</dd>
+          <dt>8 → 20</dt><dd>analistas aptos a migrações críticas depois da capacitação que conduzi</dd>
+          <dt>6×</dt><dd>Most Valuable Employee na Telefônica Brasil</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<div class="toc" role="navigation" aria-label="Nesta página">
+  <div class="wrap">
+    <a href="#trajetoria">01 · Trajetória</a>
+    <a href="#casos">02 · Casos</a>
+    <a href="#mapa">03 · Mapa de competências</a>
+    <a href="#formacao">04 · Formação e certificações</a>
+    <a href="#nota">05 · Nota sobre títulos e dados</a>
+  </div>
+</div>
+
+<!-- ================= TRAJETÓRIA ================= -->
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="sec-num">01 · Trajetória</div>
+    <h2 class="sec-title">Do campo à arquitetura, sem pular etapas.</h2>
+    <p class="sec-intro">As experiências estão em ordem da mais recente para a mais antiga. Os casos citados aqui estão descritos em detalhe na seção 02.</p>
+
+    <div class="tl">
+
+      <article class="job" id="everythinks">
+        <div class="when"><b>2025 – atual</b>jul/2025 – atual<br>Arujá, SP</div>
+        <div>
+          <h3>Founder & Arquiteto de Soluções de Infraestrutura</h3>
+          <div class="org">EveryThinks Hub Digital · consultoria em telecom e infraestrutura</div>
+          <p>Consultoria que leva processos e rigor técnico de operadora Tier-1 a provedores, PMEs e ao setor público: arquitetura de infraestrutura, governança, conformidade e educação corporativa, da análise de requisitos à entrega documentada.</p>
+          <h4>Arquitetura e conectividade</h4>
+          <ul>
+            <li>Projeto turn-key de rede FTTH multisserviço (GPON, CFTV e Wi-Fi), com fases de entrega da análise do local à execução, as-built, data book e níveis de SLA por severidade.</li>
+            <li>Condução de RFI/RFP e documentação de arquitetura de rede (HLD) de um cliente corporativo para validação no CREA-SP.</li>
+            <li>Dimensionamento e site survey de Wi-Fi para resolver cobertura e sinal em uma clínica.</li>
+            <li><b>Diagnóstico de Conectividade em 72h</b> (método próprio): mapeamento de gargalos e definição de RTO/RPO, traduzindo a dependência do negócio em conectividade com redundância, backup 4G/5G e links com SLA.</li>
+          </ul>
+          <h4>Setor público e mercado</h4>
+          <ul>
+            <li>Consultor técnico no Termo de Referência de Telefonia IP em Nuvem e SIP para uma prefeitura de Minas Gerais: requisitos técnicos em linguagem institucional e avaliação de conformidade contratual.</li>
+            <li>Marketing técnico e manuais comerciais para condomínios inteligentes de um provedor de fibra.</li>
+          </ul>
+          <h4>Governança, LGPD e ESG</h4>
+          <ul>
+            <li>Processos de gestão de pessoas e operação com foco em conformidade com a LGPD.</li>
+            <li>Consultoria de ESG e economia circular: reuso de insumos, descarte correto e recuperação de valor.</li>
+            <li>E-book e curso "Infraestrutura Tech" (EveryThinks Academy) e programas de capacitação técnica.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="vtal">
+        <div class="when"><b>2024 – 2025</b>set/2024 – jul/2025<br>São Paulo · híbrido</div>
+        <div>
+          <h3>Arquiteto de Soluções de Pré-Vendas</h3>
+          <div class="org">V.tal · rede neutra de fibra óptica</div>
+          <div class="note">Título de mercado equivalente às atividades exercidas; cargo formal: Especialista de Pré-Vendas.</div>
+          <p>Ciclo completo de pré-vendas de projetos de alta complexidade da rede neutra, como elo entre Engenharia, Operações, Comercial e Planejamento, e responsável técnico por contas de operadoras Tier-1.</p>
+          <h4>Arquitetura e desenho de soluções</h4>
+          <ul>
+            <li>Qualificação e dimensionamento de redes L2/L3 (MPLS/EVPN), DWDM e GPON/FTTx para provedores e operadoras nacionais.</li>
+            <li>BOM, precificação, TCO/ROI e defesa técnica de propostas em comitês internos e com clientes.</li>
+            <li>Aquisição de rede (dark fiber, transporte e colocation), com estudos de viabilidade de novas rotas de backbone e laterais.</li>
+            <li><b>Data centers:</b> análises de viabilidade e entrega de circuitos de fibra em data centers neutros onde a V.tal tinha PoP e salas de interconexão (ITX), como Scala, Equinix e Ascenty.</li>
+            <li>Portfólio: IP Dedicado, VPN L2/L3, Ethernet (E-LAN/E-Line), última milha e SIP Trunk.</li>
+          </ul>
+          <h4>Programas, risco e grandes contas</h4>
+          <ul>
+            <li>Referência técnica em projeto estratégico para uma instituição do setor bancário: viabilidade, CAPEX/OPEX, SLAs e riscos.</li>
+            <li>Modelo proativo de monitoramento de capacidade com gatilho de expansão, depois de bloqueios de entrega por interfaces saturadas em PoPs compartilhados (caso 6).</li>
+            <li>RFI/RFP, editais e Termos de Referência (Pregão Eletrônico e Contratação por Solução); reuniões com CTOs e diretores.</li>
+            <li>Gestão de fornecedores de telecom sob contratos-quadro (LATAM), com disponibilidade, latência e uptime acompanhados contra SLA.</li>
+            <li>Padronização de artefatos técnicos: propostas mais competitivas, menos retrabalho e Time-to-Quote mais rápido.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="docencia">
+        <div class="when"><b>2023 – 2025</b>mar/2023 – abr/2025<br>Arujá e São Paulo</div>
+        <div>
+          <h3>Instrutor de Tecnologia</h3>
+          <div class="org">SENAI São Paulo · SENAC São Paulo · Escola Municipal de Empreendedorismo 4.0 · Etec</div>
+          <ul>
+            <li><b>SENAI (mar/2023 – set/2024), Instrutor de Tecnologia II:</b> redes de computadores, configuração Cisco, cibersegurança e arquitetura e administração de nuvem AWS, com aulas teóricas e práticas e materiais didáticos atualizados, pelas plataformas oficiais Cisco Networking Academy, Skills for All e AWS Skill Builder.</li>
+            <li><b>SENAC (abr/2024 – abr/2025), Docente:</b> NDG Linux Essentials pela Cisco Networking Academy, com fundamentos de administração de sistemas open source e práticas voltadas a certificações internacionais.</li>
+            <li><b>Escola Municipal de Empreendedorismo 4.0 (mar/2023 – set/2024), Instrutor Técnico:</b> Indústria 4.0, redes industriais, 5G e IoT industrial, drones para monitoramento de infraestrutura, projetos 2D/3D (AutoCAD) para site survey, cibersegurança, SQL e Power BI e segurança eletrônica, em uma iniciativa de desenvolvimento social voltada ao empreendedorismo local.</li>
+            <li><b>Etec:</b> cibersegurança.</li>
+            <li>Reconhecido pela Cisco como instrutor ativo da Cisco Networking Academy.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="feel">
+        <div class="when"><b>2018 – 2023</b>em paralelo e após a Vivo</div>
+        <div>
+          <h3>Empreendedor</h3>
+          <div class="org">Feel Technology</div>
+          <p>Projetos próprios de vistoria com drones e produção de conteúdo para marcas e editorial. Foi onde exercitei validação de mercado: público, persona e alcance definidos antes de produzir.</p>
+        </div>
+      </article>
+
+      <article class="job" id="vivo-tpm">
+        <div class="when"><b>2016 – 2022</b>jul/2016 – abr/2022<br>São Paulo · híbrido</div>
+        <div>
+          <h3>Technical Program Manager — Infraestrutura OSS/BSS e Operações B2B</h3>
+          <div class="org">Vivo (Telefônica Brasil)</div>
+          <div class="note">Título de mercado equivalente às atividades exercidas; na Telefônica, a função não tinha essa nomenclatura.</div>
+          <p>Tech Lead e Coordenador no dia a dia, com responsabilidade de gestor nas ausências da gerência: decisões, gestão de pessoas e interlocução em fóruns executivos. Ponto focal entre Engenharia, Processos, Projetos, Vendas, OSS/BSS, Infraestrutura de Rede e Segurança, com 20+ profissionais no modelo BPO (Atento, EGS e ISS).</p>
+          <h4>Receita e CAPEX</h4>
+          <ul>
+            <li><b>Governança de IPv4:</b> identifiquei 1.696 IPs entregues sem alteração de contrato em uma amostra de 29 clientes corporativos, com potencial de R$127 mil por ano em receita, levado à liderança executiva; gestão de blocos IP e ASN no Registro.br; criei o processo formal de tratamento de blacklist com Engenharia, Segurança, Processos e Vendas.</li>
+            <li><b>Reversão de inviabilidade:</b> uma análise entre camadas (OSS/BSS, L2, L3, transporte e campo) encontrou uma configuração lógica pendente e fibra disponível num circuito que 3 áreas tinham declarado inviável, evitando CAPEX novo e viabilizando um contrato com o governo federal (2021–2022).</li>
+          </ul>
+          <h4>Governança e análise forense</h4>
+          <ul>
+            <li>Diante de 10 IDs corporativos no mesmo endereço e portas esgotadas, fiz uma análise reversa em 5 camadas (OLT, roteadores de acesso, registros de OSS/BSS, ciclo de faturamento e comissionamento, e CNPJ). Expus uma falha de governança ligada à janela de pagamento de comissão; entreguei um dossiê executivo, o processo foi corrigido e 10 portas de OLT foram liberadas.</li>
+          </ul>
+          <h4>Automação, processos e operação</h4>
+          <ul>
+            <li>Ajudei a desenhar, implantar e validar a automação do provisionamento de IP Dedicado e VPN IP MPLS, validada em piloto antes da adoção pela área: de 50 para 12 minutos por ativação (−76%).</li>
+            <li>Programa que usou a rede GPON como backhaul da rede móvel 4G.</li>
+            <li>Gestor operacional na transição da equipe de aprovisionamento entre fornecedores, sem parar a operação, com onboarding e capacitação.</li>
+            <li>Validação de GMUDs críticas e janelas de manutenção com Engenharia e Rede Externa; suporte a incidentes P1.</li>
+            <li>Viabilidade de produtos B2B avançados, planta GPON e projetos especiais; equipamentos Cisco, Huawei e Alcatel (Metro, GPON, DSLAM e MSAN).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="vivo-ops">
+        <div class="when"><b>2011 – 2016</b>jan/2011 – jul/2016<br>São Paulo</div>
+        <div>
+          <h3>Technical Operations Lead — OSS/BSS · Logística Reversa · CAPEX</h3>
+          <div class="org">Vivo (Telefônica Brasil)</div>
+          <div class="note">Título de mercado equivalente às atividades exercidas; na Telefônica, a função não tinha essa nomenclatura.</div>
+          <p>Liderança de frentes operacionais e técnicas de OSS/BSS e infraestrutura de transmissão, com equipe direta de 4 pessoas e 30+ profissionais de fornecedores (NEC, CPM Braxis, Atento e EGS). Foi a base de liderança e de governança de processos da minha carreira.</p>
+          <h4>Implantação de infraestrutura e CAPEX</h4>
+          <ul>
+            <li><b>Sub-bastidores:</b> expansão da transmissão em 1.878 centrais em SP, com 8 instaladoras sob 5 contratos: de 20–30 para cerca de 120 instalações por mês (147 em julho de 2014), 900 centrais ampliadas em 8 meses e R$13,6 milhões de CAPEX preservados (caso 4).</li>
+            <li>Portal de capacidade em tempo real para a planta legada de multiplexadores TDM (E1; RAD, Digitel e Datacom), sem gerência nativa: prazo de implantação de 6 meses para 5 dias.</li>
+            <li>Remanejamento de placas E1 e multiplexadores do estoque passivo para a operação, em vez de compra nova.</li>
+            <li>Gestão da implantação de infraestrutura para clientes B2B em shoppings, PoPs e aeroportos, incluindo a transição no aeroporto de Guarulhos (Infraero para GRU Airport).</li>
+            <li><b>Golden Jumper (cross-connect)</b> em data centers e pontos de interconexão (Diveo, Tivit, Global Crossing e Terremark) e acessos a salas técnicas de prédios e shoppings administradas por gestoras como a GLOBALBLUE (caso 5).</li>
+            <li>Estudo de shoppings em construção no estado de SP, levado à liderança de Vendas (caso 1).</li>
+          </ul>
+          <h4>Previsibilidade</h4>
+          <ul>
+            <li><b>GodsEye / Previsibilidade</b> (2015, em coautoria com André Lúcio Amaral): mapeamento das chaves dos sistemas de OSS e BSS para antecipar bloqueios de entrega e direcionar CAPEX; prova de conceito com 261 pedidos B2B em 3 dias e 2,47 Gbps de demanda mapeada (casos 1 e 2).</li>
+          </ul>
+          <h4>Operação</h4>
+          <ul>
+            <li>Criei e geri a primeira célula de logística reversa de roteadores B2B: retirada, saneamento, avaliação, armazenagem e retorno ao sistema, com aferição em campo das empresas envolvidas.</li>
+            <li>Agendamento, despacho e instalação de roteadores em São Paulo, com KPIs e reporte à diretoria.</li>
+            <li>Liderei e participei ativamente da primeira migração da rede metálica para GPON no atendimento B2B.</li>
+          </ul>
+          <h4>Reconhecimento (2011–2022)</h4>
+          <ul>
+            <li>Most Valuable Employee 6 vezes (4 em nível de diretoria, 1 de seção e 1 eleito pelos pares); programa Be More (Eixo Discovery, 2014).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="iss">
+        <div class="when"><b>2009 – 2011</b>jun/2009 – jan/2011<br>São Paulo</div>
+        <div>
+          <h3>Analista de Redes Sênior</h3>
+          <div class="org">ISS Brasil · operação para a Telefônica</div>
+          <div class="note">Cargo formal de técnico; a função exercida foi de liderança técnica.</div>
+          <ul>
+            <li>Comecei como analista de NOC e assumi a liderança técnica da migração de uma rede bancária crítica de Frame Relay para MPLS: metas, execução, equipe de até 8 pessoas em turnos e reporte direto à diretoria.</li>
+            <li>Operação e configuração da rede MPLS/VPN IP: roteadores PE de backbone, acessos VPN/IP e IP Dedicado, Frame Relay e X.25 (Passport); acessos WiMAX e Gigabit Ethernet na rede Metro; DSLAM e modems.</li>
+            <li><b>Ponte entre campo e NOC:</b> visitas guiadas à transmissão (MUX TDM, placas, roteadores de borda, DWDM e ATM) e equipamentos reais na bancada (roteadores CE, modems e adaptadores) para ensinar loop tests e pré-testes realistas (caso 1).</li>
+            <li>Repliquei a capacitação para analistas da EGS e da Atento e criei modelos reutilizáveis de onboarding, levando de 8 para 20 os analistas aptos a migrações.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="icomon">
+        <div class="when"><b>2004 – 2009</b>dez/2004 – jan/2009<br>São Paulo</div>
+        <div>
+          <h3>Técnico de Telecom de Campo, Dados e Voz · Residente</h3>
+          <div class="org">Icomon Tecnologia · operação para a Telefônica</div>
+          <p>A base prática da minha carreira: o domínio físico do transporte e da infraestrutura de centrais que sustenta as soluções que desenho hoje.</p>
+          <ul>
+            <li>Entrei direto na equipe de Linhas Privativas (GTD, transmissão de dados), um posto B2B normalmente alcançado depois de anos em ADSL; só dois técnicos passaram na avaliação de entrada.</li>
+            <li>Atuação recorrente e autônoma em centrais e PoPs, ambientes de infraestrutura crítica (energia, climatização, cabeamento estruturado, racks e bastidores de transporte e MUX), com acesso autorizado pela própria transmissão para troca e validação de cabos e placas.</li>
+            <li>Condenei um multiplexador com falhas recorrentes que derrubava a qualidade de serviço de duas áreas.</li>
+            <li>Instalação, testes e manutenção de links corporativos: linhas privativas, modems HDSL/SHDSL, hierarquia PDH/SDH, EILD/SLDD para IP, E1 e SDH; diagnóstico de falhas SDH e ATM com analisadores (WISE/EDT e PFA).</li>
+            <li>Plantão 24x7; técnico residente em ambientes bancários críticos, com implantação, documentação técnica e vistoria.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job" id="dataprev">
+        <div class="when"><b>2004</b>fev/2004 – set/2004<br>São Paulo</div>
+        <div>
+          <h3>Estagiário</h3>
+          <div class="org">DATAPREV</div>
+          <p>Gestão operacional da rede de voz e dados, análise de falhas de conexão física e lógica, implantação de ramais e pontos de rede e programação de PABX.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASOS ================= -->
+<section class="alt" id="casos">
+  <div class="wrap">
+    <div class="sec-num">02 · Casos</div>
+    <h2 class="sec-title">O que fiz, em que contexto e com que resultado.</h2>
+    <p class="sec-intro">Em operadora grande, operação, gestão e sistemas são áreas separadas. Quando uma entrega foi implantada por outra área, isso está dito: o meu papel foi definir o método e o desenho, orientar, supervisionar e validar.</p>
+
+    <div class="cases">
+
+      <article class="case wide" id="caso-1">
+        <div class="tag">Caso 1 · Provas de conceito e validação antes da produção</div>
+        <h3>Testar a hipótese em escopo limitado antes de pedir investimento</h3>
+        <dl>
+          <dt>GodsEye / Previsibilidade (Vivo, 2015)</dt>
+          <dd>A esteira de entrega B2B era reativa: os bloqueios (uplink saturado, roteador de acesso sem porta, rede externa sem par) só apareciam quando o pedido já estava atrasado. Propus cruzar os dados dos sistemas de pedidos, aprovisionamento, inventário e rede externa para antecipá-los e testei a ideia antes de pedir investimento: 261 pedidos B2B em 3 dias, por duas pessoas em meio período, com consultas manuais, 2,47 Gbps de demanda mapeada e ações distribuídas entre Engenharia, Vendas, Operação, CAPEX e Rede Externa.</dd>
+          <dt>Automação do provisionamento (Vivo, 2016–2022)</dt>
+          <dd>Ajudei a desenhar, implantar e validar a ferramenta, validada em piloto antes da adoção pela área: de 50 para 12 minutos por ativação.</dd>
+          <dt>Testes em bancada no NOC (ISS, 2009–2011)</dt>
+          <dd>Equipamentos reais na bancada (roteadores CE, modems e adaptadores) para validar o comportamento com loop tests e pré-testes antes da migração da rede bancária crítica.</dd>
+          <dt>Estudo dos shoppings (Vivo, 2011–2016)</dt>
+          <dd>Testei com dados (renda, metro quadrado, empresas na região e datas de inauguração) a hipótese de demanda B2B em shoppings em construção e levei o resultado à liderança de Vendas.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">PoC, piloto, validação de hipótese, teste antes da produção, Big Data, previsibilidade, inteligência comercial.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-2">
+        <div class="tag">Caso 2 · Integração de sistemas e modelagem de dados</div>
+        <h3>O mapa de chaves entre OSS e BSS</h3>
+        <dl>
+          <dt>Contexto</dt>
+          <dd>Os dados de vendas, tarefas, aprovisionamento, inventário de rede externa e cobertura estavam em sistemas separados, sem uma chave comum.</dd>
+          <dt>O que fiz</dt>
+          <dd>Mapeei as chaves primárias e secundárias de cada sistema e como e quando se cruzavam (AT, CNL, área, código de logradouro, ID e CPCC). Desenhei um modelo de consulta hierárquico em 6 níveis. Decidi reaproveitar um sistema setorial que já tinha cerca de 50% das chaves, em vez de construir um novo, pelo custo e pelo prazo; onde não havia acesso ao banco, defini a extração de relatórios. Passei a levar essas informações a outras áreas, ajudando a melhorar a base de dados e gerando informação estratégica que apoiou metas e novos negócios.</dd>
+          <dt>Observação</dt>
+          <dd>A integração era por chaves e extração de dados; não havia APIs no ambiente da época.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Integração de sistemas, SOA, modelo de dados, ETL, reaproveitar ou construir, decomposição por capacidade de negócio.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-3">
+        <div class="tag">Caso 3 · Qualidade de dados e governança de viabilidade</div>
+        <h3>Status "Apto" sem backhaul no portal do SWA</h3>
+        <dl>
+          <dt>Contexto</dt>
+          <dd>Com o SWA, a última milha em fibra dedicada passou a sair da ERB mais próxima do cliente, para atender B2B onde não havia GPON ou onde a central ficava a mais de 5 km. O portal de viabilidade mostrava, sobre o mapa, manchas coloridas com o status de cada ERB, e o vendedor digitava o endereço do cliente.</dd>
+          <dt>O que encontrei</dt>
+          <dd>Como ponto de referência técnica na Diretoria de Serviços ao Cliente B2B, recebi para revisão uma análise que tinha chegado por uma venda. Muitos sites "Aptos" não tinham backhaul: o switch na base da ERB não estava ligado ao switch da central, e não havia interfaces, subinterfaces e VLANs configuradas nos roteadores de acesso. O status já era usado em larga escala por Vendas.</dd>
+          <dt>O que fiz</dt>
+          <dd>Acionei as duas áreas responsáveis, a de configuração física e lógica dos switches e a de atualização da plataforma, para corrigir os status. Voltei a pedir revisões sempre que encontrei dados incoerentes.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Qualidade de dados, fonte única da verdade, governança de inventário, viabilidade técnica, risco de vender sem entregar.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-4">
+        <div class="tag">Caso 4 · Implantação de infraestrutura</div>
+        <h3>Sub-bastidores: da necessidade ao método e ao portal</h3>
+        <dl>
+          <dt>Contexto</dt>
+          <dd>Crise de equipamentos (2014) e nenhum sistema com a informação de quais centrais precisavam de sub-bastidor.</dd>
+          <dt>O que fiz</dt>
+          <dd>Primeiro veio a necessidade; depois criei o método de levantamento da demanda a partir de campos de dois sistemas. Orientei, supervisionei e validei a implantação, pela área de sistemas, do módulo de solicitações no portal de gestão, que passou a ser usado pela operação. No campo: site survey por site (só sub-bastidor ou bastidor completo; andar, sala, fila e bastidor), liberação de sala, cabeamento e a cadeia bastidor › sub-bastidor › placa integrada à rede de gerência, com 8 instaladoras, responsável por site, checklist de aceite com foto e medições para pagamento.</dd>
+          <dt>Resultado</dt>
+          <dd>De 20–30 para cerca de 120 instalações por mês (147 em julho de 2014), 900 centrais ampliadas em 8 meses, R$13,6 milhões de CAPEX preservados e prazo de implantação de 6 meses para 5 dias. Site survey com prontidão da rede de gerência em 200 sites.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Implantação, PMO, Rack & Stack, site survey, readiness, aceite, gestão de fornecedores, Edge e PoPs.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-5">
+        <div class="tag">Caso 5 · Data center e interconexão</div>
+        <h3>Golden Jumper, salas técnicas e entregas em data centers neutros</h3>
+        <dl>
+          <dt>Golden Jumper (Vivo)</dt>
+          <dd>O Golden Jumper (cross-connect) é a conexão física, dentro do data center ou PoP, entre o equipamento do cliente e o de outra operadora ou cliente. Coordenei essas entregas em data centers e pontos de interconexão, como Diveo, Tivit, Global Crossing e Terremark, e os acessos a salas técnicas (sala POP e DG) de prédios corporativos e shoppings administradas por gestoras como a GLOBALBLUE: contato com o site, agendamento, liberação de acesso do técnico, validação de gaiola, rack e patch panel e acionamento da área de testes.</dd>
+          <dt>Visitas técnicas (Vivo)</dt>
+          <dd>Fui a sites da Vivo, shoppings e aeroportos para analisar espaço físico, infraestrutura de acesso, disponibilidade e rede interna antes da implantação, incluindo a transição em Guarulhos (Infraero para GRU Airport).</dd>
+          <dt>Data centers neutros (V.tal)</dt>
+          <dd>Viabilidade e entrega de circuitos de fibra em data centers onde a V.tal tinha PoP e salas ITX, como Scala, Equinix e Ascenty.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Cross-connect, interconexão, colocation, meet-me room, Smart Hands, Cloud Connect, Edge e PoPs.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-6">
+        <div class="tag">Caso 6 · Capacidade e observabilidade</div>
+        <h3>Antecipar o gargalo antes que ele vire falha de entrega</h3>
+        <dl>
+          <dt>V.tal</dt>
+          <dd>Diante de bloqueios de entrega por interfaces compartilhadas saturadas em PoPs, desenhei um modelo proativo de monitoramento de capacidade com gatilho de expansão, alinhado com a equipe técnica da operadora, cobrindo capacidade, ciclo de vida dos ativos e dependências.</dd>
+          <dt>GodsEye</dt>
+          <dd>Correlação de dados entre sistemas para antecipar falhas de entrega e gatilhos de capacidade.</dd>
+          <dt>Ferramentas</dt>
+          <dd>Dashboards construídos em Zabbix e Grafana; treinamento em Datadog, Dynatrace e OpenTelemetry; CloudWatch, pela AWS Cloud Practitioner.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Observabilidade, monitoramento, capacity planning, SLA, análise de causa-raiz.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-7">
+        <div class="tag">Caso 7 · Operação crítica e mudanças</div>
+        <h3>Migração bancária, NOC e plantão 24x7</h3>
+        <dl>
+          <dt>O que fiz</dt>
+          <dd>Liderança técnica da migração de uma rede bancária crítica de Frame Relay para MPLS (ISS), com testes em bancada antes de cada etapa; cinco anos de campo em centrais e PoPs em plantão 24x7 (Icomon); validação de GMUDs críticas e suporte a incidentes P1 (Vivo).</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">NOC, operação crítica, gestão de mudanças, MOP, incidentes, alta disponibilidade.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-8">
+        <div class="tag">Caso 8 · Logística reversa e ESG</div>
+        <h3>A primeira célula de logística reversa de roteadores B2B</h3>
+        <dl>
+          <dt>O que fiz</dt>
+          <dd>Criei e geri a célula: retirada, saneamento, avaliação, armazenagem e retorno ao sistema, com aferição em campo das empresas envolvidas. Na EveryThinks, consultoria de ESG e economia circular.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">ESG, economia circular, RMA, logística de equipamentos, ciclo de vida de ativos.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-9">
+        <div class="tag">Caso 9 · Arquitetura: frameworks e decisão</div>
+        <h3>Como decido, e o que declaro como conhecimento</h3>
+        <dl>
+          <dt>Prática</dt>
+          <dd>Atuação dentro da arquitetura corporativa da Telefônica (TOGAF), que regia o OSS/BSS da operadora; integração orientada a serviços (caso 2).</dd>
+          <dt>Conhecimento</dt>
+          <dd>Microsserviços no nível de decisão: decompor por capacidade de negócio, decidir o que migrar, replataformar ou manter (os 7 Rs) e migrar por etapas sem parar a operação, com o ODA do TM Forum como referência de destino em telecom. Não declaro implementação de microsserviços nem uso das Open APIs.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">TOGAF, SOA, microsserviços, migração para nuvem, arquitetura de referência.</dd>
+        </dl>
+      </article>
+
+      <article class="case" id="caso-10">
+        <div class="tag">Caso 10 · Pessoas e conhecimento</div>
+        <h3>Habilitar quem vai operar</h3>
+        <dl>
+          <dt>O que fiz</dt>
+          <dd>Visitas guiadas à transmissão e bancada para analistas do NOC, capacitação replicada para EGS e Atento e modelos de onboarding (de 8 para 20 analistas aptos a migrações); transição da equipe de aprovisionamento entre fornecedores sem parar a operação; dois anos de docência em redes, cloud, segurança e Indústria 4.0.</dd>
+          <dt>Responde a</dt>
+          <dd class="terms">Mentoria, habilitação, onboarding, gestão de mudança organizacional, treinamento.</dd>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section id="mapa">
+  <div class="wrap">
+    <div class="sec-num">03 · Mapa de competências</div>
+    <h2 class="sec-title">Do termo da vaga ao caso que o comprova.</h2>
+    <p class="sec-intro">O mesmo trabalho tem nomes diferentes conforme a empresa. Esta tabela liga o vocabulário do mercado ao lugar onde ele aparece na minha trajetória.</p>
+    <table class="tbl">
+      <thead><tr><th scope="col">Termo de mercado</th><th scope="col">Onde está</th></tr></thead>
+      <tbody>
+        <tr><td>PoC, piloto, validação</td><td><a href="#caso-1">Caso 1</a> · GodsEye, automação, bancada, estudo dos shoppings</td></tr>
+        <tr><td>Integração de sistemas, SOA, modelo de dados</td><td><a href="#caso-2">Caso 2</a> · mapa de chaves OSS/BSS</td></tr>
+        <tr><td>Qualidade de dados, governança, inventário</td><td><a href="#caso-3">Caso 3</a> · SWA; governança de IPv4; análise forense em 5 camadas</td></tr>
+        <tr><td>Implantação, PMO, Rack & Stack, site survey</td><td><a href="#caso-4">Caso 4</a> · sub-bastidores em 1.878 centrais</td></tr>
+        <tr><td>Data center, cross-connect, colocation, Smart Hands</td><td><a href="#caso-5">Caso 5</a> · Golden Jumper, salas técnicas, data centers neutros</td></tr>
+        <tr><td>Observabilidade, capacidade, monitoramento</td><td><a href="#caso-6">Caso 6</a> · modelo de capacidade, Zabbix e Grafana</td></tr>
+        <tr><td>NOC, operação crítica, GMUD, incidentes</td><td><a href="#caso-7">Caso 7</a> · migração bancária, plantão 24x7, P1</td></tr>
+        <tr><td>ESG, RMA, logística de equipamentos</td><td><a href="#caso-8">Caso 8</a> · logística reversa de roteadores</td></tr>
+        <tr><td>TOGAF, microsserviços, migração para nuvem</td><td><a href="#caso-9">Caso 9</a> · arquitetura corporativa e decisão</td></tr>
+        <tr><td>Mentoria, onboarding, treinamento</td><td><a href="#caso-10">Caso 10</a> · NOC, fornecedores e docência</td></tr>
+        <tr><td>Pré-vendas, RFP, TCO, setor público</td><td><a href="#vtal">V.tal</a> e <a href="#everythinks">EveryThinks</a> · propostas, editais, Termo de Referência</td></tr>
+        <tr><td>Segurança e conformidade</td><td>CyberOps, LGPD na <a href="#everythinks">EveryThinks</a>, blacklist de IP na <a href="#vivo-tpm">Vivo</a>, docência em cibersegurança</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= FORMAÇÃO ================= -->
+<section class="alt" id="formacao">
+  <div class="wrap">
+    <div class="sec-num">04 · Formação e certificações</div>
+    <h2 class="sec-title">Formação contínua, ligada ao trabalho.</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>Formação</h3>
+        <ul>
+          <li>MBA em Tecnologia da Informação<span>UNINOVE</span></li>
+          <li>Tecnólogo em Gestão de Redes e Internet<span>UNINOVE</span></li>
+          <li>Técnico em Telecomunicações<span>SENAI</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Certificações</h3>
+        <ul>
+          <li>AWS Certified Cloud Practitioner</li>
+          <li>AWS Educate Getting Started with Networking</li>
+          <li>Cisco CCST Networking</li>
+          <li>Cisco CyberOps Associate</li>
+          <li>Cisco Networking Academy<span>reconhecimento como instrutor ativo</span></li>
+          <li>Terraform / IaC<span>RNP</span></li>
+          <li>Huawei HCIA-5G</li>
+          <li>PSPO I<span>Scrum.org</span></li>
+          <li>Lean Six Sigma Yellow Belt</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Em andamento</h3>
+        <ul>
+          <li>AWS Solutions Architect Associate</li>
+          <li>Cisco SD-WAN 300-415 ENSDWI</li>
+        </ul>
+        <h3 style="margin-top:22px">Idiomas</h3>
+        <ul>
+          <li>Português<span>nativo</span></li>
+          <li>Inglês<span>avançado</span></li>
+          <li>Espanhol<span>intermediário</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTA ================= -->
+<section id="nota">
+  <div class="wrap">
+    <div class="sec-num">05 · Nota sobre títulos e dados</div>
+    <div class="disclaimer">
+      <p><b>Títulos.</b> Os títulos de 2011 a 2022 e o da V.tal são títulos de mercado equivalentes às atividades exercidas; os cargos formais tinham outra nomenclatura, indicada em cada experiência.</p>
+      <p style="margin-top:10px"><b>Clientes.</b> Os nomes de clientes de ex-empregadores foram omitidos. Os data centers e gestoras citados são locais onde houve entrega ou interconexão, não clientes.</p>
+      <p style="margin-top:10px"><b>Autoria.</b> Quando uma entrega foi implantada por outra área, o texto diz isso. Valores de receita são apresentados como potencial quando não foram realizados.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <b>Kleber Nascimento</b> · Arujá, SP</div>
+    <div>Contratação via <span class="et">EveryThinks Hub Digital</span></div>
+    <div style="flex-basis:100%;font-size:11.5px;opacity:.75">Este site mede visitas de forma anônima, sem cookies.</div>
+  </div>
+</footer>
+
+<script>
+  (function(){var b=document.getElementById('navtoggle'),n=document.getElementById('nl');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+</script>
+<script data-goatcounter="https://kleber1011.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
