@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobertura não é disponibilidade · Estudo sobre conectividade no agro · Kleber Nascimento</title>
+<meta name="description" content="Estudo da série O declarado e o real: o que os números de conectividade no agro medem, por que o dado coletado nem sempre conversa, quem paga a antena, quem é o agro conectado e o que a cooperativa precisa exigir.">
+<link rel="canonical" href="https://kleber1011.github.io/estudos/conectividade-agro/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cobertura não é disponibilidade: o que os números de conectividade no agro medem, e o que deixam de fora">
+<meta property="og:description" content="Estudo da série O declarado e o real: cobertura, dado sem chave, perfil do agro conectado, satélite, políticas públicas e sete requisitos para a cooperativa contratar conectividade que entrega o dado.">
+<meta property="og:url" content="https://kleber1011.github.io/estudos/conectividade-agro/">
+<meta property="og:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cobertura não é disponibilidade: o que os números de conectividade no agro medem, e o que deixam de fora">
+<meta name="twitter:description" content="Estudo da série O declarado e o real: cobertura, dado sem chave, perfil do agro conectado, satélite, políticas públicas e sete requisitos para a cooperativa contratar conectividade que entrega o dado.">
+<meta name="twitter:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mata:#0F2E1C; --verde:#1D4A2E; --folha:#2F6B43; --lima:#B6E26F;
+  --areia:#EEEBDD; --palha:#DDD8C2; --terra:#A0612C; --tinta:#17251C; --cinza:#5B6A60;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--tinta);background:var(--areia);line-height:1.65;font-size:17px}
+a{color:var(--folha)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.top{background:var(--mata);color:var(--areia);font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.top a{color:var(--areia);text-decoration:none;opacity:.85}
+.top a:hover{opacity:1;color:var(--lima)}
+.top nav a{margin-left:20px}
+.brand{font-weight:700;opacity:1!important}
+.crumb{font-size:13px;opacity:.7;margin-bottom:18px}
+.crumb a{color:var(--areia)}
+
+/* hero */
+.hero{background:var(--mata);color:var(--areia);position:relative;overflow:hidden}
+.hero svg.campo{position:absolute;inset:auto 0 0 0;width:100%;height:58%;opacity:.9}
+.hero .wrap{position:relative;padding:56px 24px 240px}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lima);font-weight:600;white-space:nowrap}
+.kicker span{border:1px solid var(--lima);border-radius:999px;padding:3px 12px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,7vw,78px);line-height:1.02;margin:22px 0 20px;max-width:860px}
+.hero h1 em{font-style:normal;color:var(--lima)}
+.hero .lede{font-size:clamp(18px,2.2vw,21px);max-width:680px;opacity:.92}
+.meta{margin-top:22px;font-size:14px;opacity:.75}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;max-width:980px}
+.heads div{background:rgba(15,46,28,.78);border:1px solid rgba(182,226,111,.35);border-radius:16px;padding:20px;backdrop-filter:blur(2px)}
+.heads b{display:block;font-family:var(--serif);font-size:40px;line-height:1;color:var(--lima);margin-bottom:8px}
+.heads p{font-size:14.5px;opacity:.9}
+
+/* geral */
+section{padding:72px 0}
+section.alt{background:#fff}
+section.escura{background:var(--verde);color:var(--areia)}
+section.escura a{color:var(--lima)}
+.parte{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--folha);font-weight:700;margin-bottom:8px}
+section.escura .parte{color:var(--lima)}
+h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,44px);line-height:1.1;font-weight:700;margin-bottom:18px}
+h3{font-size:19px;line-height:1.3;margin-bottom:8px}
+p+p{margin-top:14px}
+.quote{font-family:var(--serif);font-size:clamp(23px,2.8vw,30px);line-height:1.25;border-left:5px solid var(--lima);padding:6px 0 6px 24px;margin:32px 0;color:var(--mata)}
+section.escura .quote{color:var(--areia)}
+.nota{background:var(--palha);border-radius:14px;padding:18px 22px;margin-top:24px;font-size:15.5px}
+section.escura .nota{background:rgba(255,255,255,.08)}
+.fonte{display:block;font-size:13px;color:var(--cinza);margin-top:10px;line-height:1.45}
+section.escura .fonte{color:#c9d3c5}
+
+/* régua */
+.tg{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-radius:6px;padding:2px 7px;vertical-align:middle;margin-right:6px;white-space:nowrap}
+.t-v{background:#2F6B43;color:#fff}
+.t-p{background:#B6E26F;color:#0F2E1C}
+.t-d{background:#A0612C;color:#fff}
+.t-e{background:#fff;color:#0F2E1C;border:1.5px dashed #0F2E1C}
+.regua{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.regua div{background:#fff;border:1px solid var(--palha);border-radius:14px;padding:18px}
+.regua p{font-size:14.5px;margin-top:8px;color:#33453a}
+
+/* sumário executivo */
+.conclusoes{counter-reset:c;display:grid;gap:14px;margin-top:26px}
+.conclusoes li{list-style:none;counter-increment:c;display:grid;grid-template-columns:52px 1fr;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
+.conclusoes li::before{content:counter(c);width:42px;height:42px;border-radius:50%;background:var(--lima);color:var(--mata);font-family:var(--serif);font-weight:700;font-size:20px;display:grid;place-items:center}
+.indice{columns:2;gap:40px;margin-top:22px;font-size:15px}
+.indice a{display:block;padding:5px 0;color:var(--areia);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12);break-inside:avoid}
+.indice a:hover{color:var(--lima)}
+.indice b{color:var(--lima);margin-right:8px}
+
+/* cards numerados */
+.cap{display:grid;grid-template-columns:84px 1fr;gap:22px;padding:34px 0;border-top:1px solid var(--palha)}
+.cap:first-of-type{border-top:none}
+.cap>div,.g2>div,.req>div{min-width:0}
+section.alt .cap{border-color:#e9e6d8}
+.cap .n{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--folha);line-height:1}
+.cap .ico{margin-top:10px}
+.cap h3{font-family:var(--serif);font-size:26px;line-height:1.15;margin-bottom:12px;font-weight:700}
+
+/* gráficos e tabelas */
+.card{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--palha);margin-top:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.barra{margin:12px 0}
+.barra .rot{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600}
+.barra .trilho{height:12px;background:var(--areia);border-radius:99px;margin-top:6px;overflow:hidden;position:relative}
+.barra .enc{height:100%;background:var(--folha);border-radius:99px}
+.barra.l .enc{background:var(--lima)}
+.barra.t .enc{background:var(--terra)}
+.barra .meta-linha{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--terra)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);border-bottom:2px solid var(--palha);padding:8px 10px}
+td{padding:10px;border-bottom:1px solid #ece9dc;vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.tabwrap{overflow-x:auto}
+.mini{font-size:14.5px;color:#33453a}
+
+/* requisitos */
+.reqs{display:grid;gap:16px;margin-top:28px}
+.req{display:grid;grid-template-columns:60px 1fr;gap:18px;background:#fff;border:1px solid var(--palha);border-radius:18px;padding:22px}
+.req .n{width:50px;height:50px;border-radius:50%;background:var(--lima);color:var(--mata);font-family:var(--serif);font-size:22px;font-weight:700;display:grid;place-items:center}
+.req p{font-size:15.5px;color:#33453a}
+.req .pista{margin-top:10px;font-size:14px;color:var(--folha);font-weight:600}
+
+/* fontes */
+.fontes h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--folha);margin:26px 0 8px}
+.fontes li{font-size:14.5px;margin:6px 0 6px 20px;color:#33453a}
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:14px;font-size:14.5px}
+.glos b{color:var(--mata)}
+.autor{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--mata);color:var(--areia);border-radius:20px;padding:28px}
+.autor .selo{width:72px;height:72px;border-radius:50%;background:var(--lima);display:grid;place-items:center}
+.autor a{color:var(--lima)}
+footer{background:var(--mata);color:#c9d3c5;font-size:13.5px;padding:30px 0}
+footer a{color:var(--areia)}
+
+/* donut */
+.donut{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+.leg{list-style:none;font-size:15px}
+.leg li{display:flex;gap:10px;align-items:baseline;margin:8px 0}
+.leg i{flex:none;width:14px;height:14px;border-radius:4px;display:inline-block;transform:translateY(2px)}
+.leg b{font-family:var(--serif);font-size:22px;min-width:70px}
+/* tiles de números */
+.tiles{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:6px;margin-top:26px}
+.tile{position:relative;border-radius:6px;padding:26px 24px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.tile b{white-space:nowrap;font-family:var(--sans);font-weight:300;font-size:clamp(44px,6vw,76px);line-height:.95;letter-spacing:-.02em}
+.tile p{font-size:14.5px;max-width:300px;margin-top:8px;font-weight:600}
+.tile.big{grid-row:span 2}
+.tile.big b{font-size:clamp(56px,7vw,96px)}
+.bg1{background:radial-gradient(120% 90% at 80% 10%,#3f7a4c 0,#1D4A2E 45%,#0F2E1C 100%)}
+.bg2{background:linear-gradient(160deg,#6aa0c7 0,#2f5f86 100%)}
+.bg3{background:repeating-linear-gradient(115deg,#4f7d3a 0 14px,#5e8f45 14px 28px)}
+.bg4{background:linear-gradient(160deg,#b9824f 0,#7a4a22 100%)}
+.bg5{background:repeating-linear-gradient(90deg,#2b5a35 0 10px,#336a3f 10px 20px)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));pointer-events:none}
+.tile>*{position:relative;z-index:1}
+/* caminho do dado */
+.caminho{background:var(--mata);border-radius:18px;padding:18px;margin-top:22px}
+.caminho svg{width:100%;height:auto;display:block}
+
+@media (max-width:860px){
+  .donut{grid-template-columns:1fr;justify-items:center}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile.big{grid-column:span 2;grid-row:auto}
+  .heads,.g2,.glos{grid-template-columns:1fr}
+  .regua{grid-template-columns:1fr 1fr}
+  .indice{columns:1}
+  .cap{grid-template-columns:1fr;gap:8px}
+  .top nav a:not(:last-child){display:none}
+  .hero .wrap{padding-bottom:200px}
+}
+@media (max-width:520px){.regua{grid-template-columns:1fr}.req{grid-template-columns:1fr}}
+
+.niveis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.niveis div{border-radius:14px;padding:16px;font-size:14px;color:#fff;min-height:190px}
+.niveis b{display:block;font-family:var(--serif);font-size:30px;line-height:1}
+.niveis span{display:block;font-weight:700;margin:6px 0 6px}
+.n0{background:#6b5a48}.n1{background:#8a6a3c}.n2{background:#5f7d3c}.n3{background:#2f6b43}.n4{background:#0F2E1C;border:2px solid var(--lima)}
+.formula{background:var(--mata);color:var(--areia);border-radius:16px;padding:22px 26px;margin-top:18px;font-size:15.5px}
+.formula code{display:block;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:17px;color:var(--lima);margin:10px 0 12px;white-space:normal}
+.camadas{display:grid;gap:8px;margin-top:20px}
+.camadas div{border-radius:12px;padding:14px 18px;font-size:14.5px;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.camadas b{font-family:var(--serif);font-size:17px}
+.c4{background:#0F2E1C;color:#EEEBDD}.c3{background:#1D4A2E;color:#EEEBDD}.c2{background:#2F6B43;color:#fff}.c1{background:#A0612C;color:#fff}
+.perfil td:first-child{font-weight:700;color:var(--mata);white-space:nowrap}
+.status{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.st-ok{background:#2F6B43;color:#fff}.st-aj{background:#B6E26F;color:#0F2E1C}.st-no{background:#A0612C;color:#fff}.st-se{background:#DDD8C2;color:#0F2E1C}
+@media (max-width:860px){.niveis{grid-template-columns:1fr 1fr}.camadas div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Kleber Nascimento</a>
+    <nav><a href="/perfil/">Perfil</a><a href="/#estudos">Estudos</a><a href="/#contato">Contato</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="campo" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="solo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2E1C" stop-opacity="0"/><stop offset="1" stop-color="#1D4A2E"/></linearGradient>
+      <linearGradient id="linha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6E26F" stop-opacity="0"/><stop offset=".55" stop-color="#B6E26F" stop-opacity=".35"/><stop offset="1" stop-color="#B6E26F" stop-opacity=".8"/></linearGradient>
+    </defs>
+    <rect x="0" y="40" width="1200" height="380" fill="url(#solo)"/>
+    <g stroke="url(#linha)" stroke-width="2" fill="none" id="rows"></g>
+    <g transform="translate(980,90)" stroke="#EEEBDD" stroke-width="2" fill="none" opacity=".9">
+      <path d="M0 0 L-26 150 M0 0 L26 150 M-20 110 L20 110 M-14 70 L14 70 M-8 35 L8 35 M-20 110 L14 70 M20 110 L-14 70 M-14 70 L8 35 M14 70 L-8 35"/>
+      <circle cx="0" cy="-6" r="5" fill="#B6E26F" stroke="none"/>
+      <path d="M-22 -24 A30 30 0 0 1 22 -24" stroke="#B6E26F"/><path d="M-40 -40 A55 55 0 0 1 40 -40" stroke="#B6E26F" opacity=".6"/>
+      <path d="M-58 -56 A80 80 0 0 1 58 -56" stroke="#B6E26F" opacity=".3" stroke-dasharray="6 8"/><path d="M-76 -72 A105 105 0 0 1 76 -72" stroke="#B6E26F" opacity=".12" stroke-dasharray="3 12"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="crumb"><a href="/">Início</a> · <a href="/#estudos">Estudos</a> · Conectividade no agro</div>
+    <div class="kicker"><span>Estudo · O declarado e o real</span> Conectividade no agro</div>
+    <h1>Cobertura não é <em>disponibilidade</em></h1>
+    <p class="lede">O que os números de conectividade no campo medem, o que deixam de fora, por que o dado coletado nem sempre conversa com o resto, quem paga a antena e o que a cooperativa precisa exigir para que o dado saia da balança e chegue ao sistema.</p>
+    <p class="meta">Kleber Nascimento · dezembro de 2026 · base: fontes públicas, premissas declaradas e modelos do autor identificados como tal</p>
+    <div class="heads">
+      <div><b>+81%</b><p>foi o salto da área agrícola com 4G/5G em um ano. O índice médio por município subiu 8%.</p></div>
+      <div><b>18%</b><p>da soja de Mato Grosso, o maior produtor, tem 4G/5G. No Paraná, 72%.</p></div>
+      <div><b>−39%</b><p>é a queda da velocidade mediana do satélite entre a madrugada e as 13h, o horário de trabalho no campo.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO LER -->
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <div class="parte">Como ler este estudo</div>
+      <h2>Toda cifra tem dono, data e régua</h2>
+      <p>Este estudo separa o que se anuncia sobre conectividade no campo do que chega à operação. Cada número traz uma etiqueta que diz quanto dá para confiar nele. A mesma régua vale para as contas e para os modelos propostos pelo autor, que aparecem sempre como estimativa.</p>
+    </div>
+    <div class="regua">
+      <div><span class="tg t-v">Verificável</span><p>Dado oficial, de base pública: IBGE, Anatel, Aneel, BNDES, leis e decretos.</p></div>
+      <div><span class="tg t-p">Parcial</span><p>Método publicado, mas com amostra ou base que o leitor não reproduz: índices de associações e pesquisas por entrevista.</p></div>
+      <div><span class="tg t-d">Declaração</span><p>Informado por quem tem interesse no número: operadora, fabricante, governo sobre o próprio programa. Não quer dizer errado: quer dizer não checável por canal independente.</p></div>
+      <div><span class="tg t-e">Estimativa</span><p>Conta, cenário ou modelo do autor, com fórmula e premissa expostas nas seções finais.</p></div>
+    </div>
+    <div class="narrow">
+      <p class="quote">Hectare coberto sem dado entregue é declaração.</p>
+      <p class="mini">Nomes de empresas e governos aparecem porque os números públicos são deles. Nenhuma irregularidade é atribuída a ninguém. O estudo nasceu de uma provocação concreta: um artigo de um provedor de nuvem para o agro que diagnosticava a "sincronização silenciosa" e oferecia a nuvem como resposta. A nuvem resolve metade do problema. Este estudo trata da outra metade: o caminho até ela.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUMÁRIO EXECUTIVO -->
+<section class="escura">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="parte">Sumário executivo</div>
+      <h2>Sete conclusões</h2>
+    </div>
+    <ol class="conclusoes">
+      <li><div><b>O mapa mede território, não operação.</b> Os índices dizem onde há sinal. Nenhum indicador público mede capacidade no pico da colheita, energia no rádio ou o registro que chegou ao sistema.</div></li>
+      <li><div><b>A cobertura segue quem paga.</b> Usinas, grupos e fabricantes co-investem com operadoras; estados trocam crédito de ICMS por torres. O maior produtor de soja tem 18% da área coberta. O pequeno entra como vizinho.</div></li>
+      <li><div><b>Conectar não basta: o dado precisa de chave.</b> O padrão de máquinas existe, mas a própria entidade que o certifica admite que muitos implementos ainda exigem terminal próprio. Sem uma chave comum de propriedade, talhão e safra, o dado chega e não se cruza.</div></li>
+      <li><div><b>Projeto de escritório não funciona na lavoura.</b> Relevo, distância, energia e regulação de rádio decidem o desenho. O que serve ao grande não serve ao pequeno, mas um grupo de pequenos pode ter a escala do grande.</div></li>
+      <li><div><b>Satélite resolve a sede, não garante a operação.</b> A velocidade cai 39% da madrugada para a hora do almoço, e o envio fica em torno de 19 Mbps. É excelente segunda rota e acesso para a casa isolada; não é rede de sensores no talhão.</div></li>
+      <li><div><b>Os anúncios andam mais rápido que a execução.</b> Rodovias prometidas em 2021, meta de hectares revista, números de torres e valores de programas que mudam de uma reportagem para outra.</div></li>
+      <li><div><b>A cooperativa é o ator com escala, confiança e agora instrumentos legais.</b> A lei de 2026 abriu a telecom às cooperativas, o FUST e os créditos de ICMS financiam infraestrutura, e a intercooperação em TI já existe. Falta alguém responder pelo caminho inteiro.</div></li>
+    </ol>
+    <div class="tiles" aria-label="Os números centrais do estudo">
+      <div class="tile big bg1"><b>4,7 mi ha</b><p>separam a meta de 2026 da operadora líder no agro do que ela entregou.</p></div>
+      <div class="tile bg2"><b>+8%</b><p>no índice médio por município, enquanto a área coberta subiu 81%.</p></div>
+      <div class="tile bg3"><b>25,3%</b><p>das propriedades têm internet em toda a área (Banco do Brasil, 2025).</p></div>
+      <div class="tile bg4"><b>48 h</b><p>sem energia até o produtor rural ter direito a compensação em emergências. Na cidade, 24&nbsp;h.</p></div>
+      <div class="tile bg5"><b>2.075</b><p>agtechs no país, vendendo software para um campo coberto em um terço da área.</p></div>
+    </div>
+    <div class="narrow" style="margin-top:36px">
+      <div class="parte">Sumário</div>
+      <nav class="indice">
+        <a href="#p1"><b>I</b>O problema</a>
+        <a href="#c01"><b>01</b>O que o mapa diz, e o que não diz</a>
+        <a href="#c02"><b>02</b>Quem paga escolhe onde o sinal chega</a>
+        <a href="#c03"><b>03</b>A sede conectada não é a fazenda conectada</a>
+        <a href="#c04"><b>04</b>A rede é compartilhada, a colheita não espera</a>
+        <a href="#c05"><b>05</b>Energia: o elo que ninguém contrata</a>
+        <a href="#c06"><b>06</b>O caminho não tem dono</a>
+        <a href="#c07"><b>07</b>O dado sem chave</a>
+        <a href="#c08"><b>08</b>Projeto de escritório não funciona na lavoura</a>
+        <a href="#c09"><b>09</b>Anúncio é vitrine. Execução é método</a>
+        <a href="#p2"><b>II</b>Os números</a>
+        <a href="#c10"><b>10</b>A área e o município</a>
+        <a href="#c11"><b>11</b>O domicílio e o estabelecimento</a>
+        <a href="#c12"><b>12</b>As culturas</a>
+        <a href="#c13"><b>13</b>Quem é o agro conectado</a>
+        <a href="#c14"><b>14</b>A operadora: meta e entrega</a>
+        <a href="#c15"><b>15</b>O satélite é estável?</a>
+        <a href="#c16"><b>16</b>O dinheiro</a>
+        <a href="#c17"><b>17</b>O ecossistema</a>
+        <a href="#c18"><b>18</b>Lá fora</a>
+        <a href="#p3"><b>III</b>O que precisa existir</a>
+        <a href="#c19"><b>19</b>Sete requisitos de contratação</a>
+        <a href="#c20"><b>20</b>Arquitetura agro-nativa</a>
+        <a href="#c21"><b>21</b>Que tecnologia para que perfil</a>
+        <a href="#c22"><b>22</b>Níveis de maturidade</a>
+        <a href="#c23"><b>23</b>Um indicador para o dado entregue</a>
+        <a href="#c24"><b>24</b>Onde estão as oportunidades</a>
+        <a href="#c25"><b>25</b>Onde a cooperativa entra</a>
+        <a href="#c26"><b>26</b>Posição</a>
+        <a href="#c27"><b>27</b>Contas e premissas</a>
+        <a href="#c28"><b>28</b>Glossário e fontes</a>
+        <a href="#c29"><b>29</b>Rastreabilidade do estudo</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE I -->
+<section id="p1">
+  <div class="wrap narrow">
+    <div class="parte">Parte I · O problema</div>
+    <h2>Por que o dado se perde antes de chegar à nuvem</h2>
+
+    <div class="cap" id="c01"><div><div class="n">01</div></div><div>
+      <h3>O que o mapa diz, e o que não diz</h3>
+      <p>O principal índice do setor, o Indicador de Conectividade Rural, foi desenvolvido pela ConectarAGRO com a Universidade Federal de Viçosa. Ele cruza a cobertura declarada pelas operadoras à Anatel com os imóveis do Cadastro Ambiental Rural e responde uma pergunta precisa: em que parte da área agrícola existe sinal 4G ou 5G.</p>
+      <p>Não responde se o sinal aguenta dezenas de máquinas enviando dados ao mesmo tempo, se o envio (<i>uplink</i>) suporta o pico da colheita ou se o rádio segura uma madrugada sem energia. Nenhum indicador público mede o que interessa à operação: o registro que saiu da balança e chegou ao sistema.</p>
+      <p>Há dois cuidados de método. Parte do salto de 2025 veio da própria base, porque o Cadastro Ambiental Rural passou a incluir mais imóveis formalizados. E o mesmo número de 48,1% aparece descrito de duas formas: como imóveis com "presença de sinal" na imprensa e como imóveis com cobertura "em toda área de uso agropecuário" no site do índice. São leituras diferentes para o mesmo número.</p>
+      <span class="fonte"><span class="tg t-p">Parcial</span>ConectarAGRO/UFV, ICR (abr/2025) e página do indicador; Teletime, 30/04/2025; Acaert, mai/2025.</span>
+    </div></div>
+
+    <div class="cap" id="c02"><div><div class="n">02</div></div><div>
+      <h3>Quem paga escolhe onde o sinal chega</h3>
+      <p>O modelo dominante é o co-investimento: a operadora sobe a torre na faixa de 700 MHz, de longo alcance, e um grupo econômico divide a conta. A TIM descreve a parceria com a BP Bunge Bioenergia: 450 mil hectares plantados, 3 milhões de hectares cobertos. Em 2026: Algar e Usina Coruripe (R$ 3,7 milhões, cinco sites novos e sete modernizados), Vivo e CerradinhoBio (14 torres, potencial de 1,4 milhão de hectares), TIM e CNH (R$ 77 milhões, 97 torres).</p>
+      <p>Quando o pagador não é privado, é o estado abrindo mão de imposto. O Paraná troca créditos acumulados de ICMS por torres desde 2023; Minas faz o mesmo no Alô, Minas! fase III; Goiás usa crédito outorgado no Goiás +Digital. Santa Catarina optou por subvenção direta no programa Sinal Bom.</p>
+      <p>Surgiram também operadoras privadas de nicho. A Solis vende rede privativa 4G como serviço, sem investimento do cliente, em contratos de cinco anos e torres de até 100 metros. A Sol, com tração da John Deere, implanta cobertura aberta ao público. São soluções desenhadas para quem tem escala.</p>
+      <span class="fonte"><span class="tg t-d">Declaração</span>TIM (Teletime, 26/06/2024); Algar e Coruripe (Teletime, 15/06/2026); Vivo e CerradinhoBio (Baguete, 13/10/2026); TIM e CNH (Teletime, 26/05/2026); Solis (Mobile Time, 17/12/2024; AgFeed); Sol (AgFeed). <span class="tg t-v">Verificável</span>Decreto MG 49.165/2026; Lei SC 19.936/2026.</span>
+    </div></div>
+
+    <div class="cap" id="c03"><div><div class="n">03</div></div><div>
+      <h3>A sede conectada não é a fazenda conectada</h3>
+      <p>Três pesquisas independentes chegam ao mesmo retrato. Entre pecuaristas ouvidos pela Acrimat em Mato Grosso, 79% tinham internet só na sede e 9% na propriedade inteira. Entre agricultores de soja ouvidos pelo Imea em 2021, 86% tinham internet, quase sempre só na sede, e 3% em toda a área. E o Banco do Brasil ouviu 277 produtores no terceiro trimestre de 2025, 90% deles com até mil hectares:</p>
+      <div class="card">
+        <h3 style="font-size:16px">Onde está a internet na propriedade</h3>
+        <div class="donut">
+          <svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="25,3% em toda a área, 59,6% só na sede, 15,1% sem acesso">
+            <g transform="rotate(-90 100 100)" fill="none" stroke-width="34">
+              <circle cx="100" cy="100" r="70" stroke="#2F6B43" stroke-dasharray="111.3 328.5" stroke-dashoffset="0"/>
+              <circle cx="100" cy="100" r="70" stroke="#A0612C" stroke-dasharray="262.1 177.7" stroke-dashoffset="-111.3"/>
+              <circle cx="100" cy="100" r="70" stroke="#DDD8C2" stroke-dasharray="66.4 373.4" stroke-dashoffset="-373.4"/>
+            </g>
+            <text x="100" y="96" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="26" font-weight="700" fill="#0F2E1C">74,7%</text>
+            <text x="100" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#5B6A60">sem cobertura</text><text x="100" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#5B6A60">integral</text>
+          </svg>
+          <ul class="leg">
+            <li><i style="background:#2F6B43"></i><b>25,3%</b><span>internet em toda a área</span></li>
+            <li><i style="background:#A0612C"></i><b>59,6%</b><span>sinal só na sede</span></li>
+            <li><i style="background:#DDD8C2"></i><b>15,1%</b><span>nenhum acesso</span></li>
+          </ul>
+        </div>
+        <p class="mini" style="margin-top:12px">Viés a considerar: os entrevistados usam a plataforma digital do próprio banco. É um público mais conectado que a média, e mesmo assim só um em cada quatro tem a área inteira coberta.</p>
+        <span class="fonte"><span class="tg t-p">Parcial</span>Banco do Brasil, "Mapa da Conectividade Rural", 3º tri/2025 (Globo Rural e BeefPoint, 20/01/2026); Acrimat (2022); Imea, jun/2021.</span>
+      </div>
+      <p style="margin-top:18px">A sede é onde estão o escritório e o Wi-Fi. O dado nasce no talhão, no curral, no pivô e no armazém. Por isso o Wi-Fi da casa não é rede da lavoura: o roteador doméstico cobre dezenas de metros, e a operação acontece a quilômetros.</p>
+    </div></div>
+
+    <div class="cap" id="c04"><div><div class="n">04</div></div><div>
+      <h3>A rede é compartilhada, a colheita não espera</h3>
+      <p>Numa estação 4G pública, a capacidade é dividida entre todos os aparelhos ao redor. Há classes de prioridade, mas não há reserva garantida para a operação de uma cooperativa. Reservar capacidade de verdade, com fatiamento de rede (<i>network slicing</i>), depende de 5G <i>standalone</i>, ainda raro no campo.</p>
+      <p>O satélite tem a mesma natureza: é um recurso finito dividido por quem está debaixo dele. As medições de 2026 mostram a velocidade mediana da Starlink no Brasil caindo de 149,5 Mbps na madrugada para 90,6 Mbps por volta das 13h. É o horário em que a colheita trabalha.</p>
+      <p>A criptografia do rádio protege o trecho entre o aparelho e a antena. Dali até o sistema, o dado da cooperativa precisa de túnel próprio (VPN), cópia local enquanto não chega e envio fora do pico.</p>
+      <span class="fonte"><span class="tg t-p">Parcial</span>Ookla, 2º tri/2026 (DCD, Tecnoblog). <span class="tg t-e">Estimativa</span>Análise técnica do autor sobre LTE e 5G (3GPP).</span>
+    </div></div>
+
+    <div class="cap" id="c05"><div><div class="n">05</div></div><div>
+      <h3>Energia: o elo que ninguém contrata</h3>
+      <p>Rádio, roteador e antena param quando a energia cai. Em 2025, o consumidor brasileiro ficou em média 9,3 horas sem energia e teve 4,66 interrupções. São médias nacionais: a unidade rural no fim de um alimentador longo vive a cauda dessa distribuição. A própria regulação reconhece a diferença: em emergências, a compensação começa depois de 24 horas sem energia na cidade e de 48 horas no campo.</p>
+      <p>Na prática de engenharia, isso vira três exigências: autonomia de bateria ou solar dimensionada para a cauda (o mercado costuma trabalhar com 48 a 72 horas para pontos críticos), proteção contra surtos atmosféricos em cada equipamento e alarme remoto de tensão e temperatura.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>Aneel, balanço 2025 (DEC 9,30 h; FEC 4,66); regras de emergência, out/2025. <span class="tg t-e">Estimativa</span>Faixa de autonomia como prática de projeto, não norma.</span>
+    </div></div>
+
+    <div class="cap" id="c06"><div><div class="n">06</div></div><div>
+      <h3>O caminho não tem dono</h3>
+      <p>Entre a balança e a nuvem há, no mínimo, seis etapas e seis responsáveis. Cada um mede a sua parte. Ninguém compara o que saiu da etapa 1 com o que chegou na etapa 6, e é nessa diferença que o dado some. Equipamento instalado com configuração de fábrica não é acidente: é falha de processo de quem entregou.</p>
+      <div class="caminho">
+        <svg viewBox="0 0 860 430" role="img" aria-label="O caminho do dado: seis etapas, seis responsáveis, nenhuma medição de ponta a ponta">
+          <g fill="none" stroke="#EEEBDD" stroke-width="1.2" opacity=".75">
+            <path d="M215 330 L330 330 L360 70"/><path d="M215 330 L330 330 L400 135"/><path d="M215 330 L330 330 L440 200"/>
+            <path d="M215 330 L330 330 L480 265"/><path d="M215 330 L330 330 L520 330"/><path d="M215 330 L330 330 L560 395"/>
+          </g>
+          <g fill="#B6E26F"><circle cx="360" cy="70" r="5"/><circle cx="400" cy="135" r="5"/><circle cx="440" cy="200" r="5"/><circle cx="480" cy="265" r="5"/><circle cx="520" cy="330" r="5"/><circle cx="560" cy="395" r="5"/></g>
+          <g transform="translate(130 330)">
+            <path d="M-105 0 A105 105 0 0 1 105 0" fill="none" stroke="#2F6B43" stroke-width="34"/>
+            <path d="M-105 0 A105 105 0 0 1 -30 -100" fill="none" stroke="#B6E26F" stroke-width="34"/>
+            <circle r="34" fill="#EEEBDD"/>
+            <g stroke="#0F2E1C" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-14 8 h28 M-10 8 l4 -16 h12 l4 16 M0 -8 v-8"/></g>
+            <text y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#EEEBDD" font-weight="600">onde o dado nasce</text>
+            <text x="-95" y="-112" font-family="Fraunces,serif" font-size="15" fill="#B6E26F" font-weight="700">medido</text>
+            <text x="40" y="-112" font-family="Fraunces,serif" font-size="15" fill="#EEEBDD" opacity=".7">não medido</text>
+          </g>
+          <g font-family="Inter,sans-serif" fill="#EEEBDD">
+            <g transform="translate(376 64)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 1 · SENSOR E BALANÇA</text><text y="18" font-size="13">Responde: o fabricante. Mede: o equipamento.</text></g>
+            <g transform="translate(416 129)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 2 · REDE LOCAL</text><text y="18" font-size="13">Responde: o instalador. Mede: em geral, nada.</text></g>
+            <g transform="translate(456 194)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 3 · ENERGIA</text><text y="18" font-size="13">Responde: a concessionária. Mede: a média (DEC/FEC).</text></g>
+            <g transform="translate(496 259)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 4 · ANTENA</text><text y="18" font-size="13">Responde: a operadora. Mede: a cobertura declarada.</text></g>
+            <g transform="translate(526 324)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 5 · BACKHAUL</text><text y="18" font-size="13">Responde: operadora ou provedor. Mede: link no ar.</text></g>
+            <g transform="translate(566 389)"><text font-size="12" fill="#B6E26F" font-weight="700" letter-spacing="1.5">ETAPA 6 · SISTEMA</text><text y="18" font-size="13">Responde: o software. Mede: o que chegou.</text></g>
+          </g>
+        </svg>
+      </div>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Modelo do autor, a partir de 21 anos de conciliação entre inventário declarado e inventário real em redes de operadoras.</span>
+    </div></div>
+
+    <div class="cap" id="c07"><div><div class="n">07</div></div><div>
+      <h3>O dado sem chave</h3>
+      <p>Mesmo quando o dado chega, ele pode não servir. Uma fazenda típica tem máquinas de marcas diferentes, sensores de fornecedores diferentes, um sistema de gestão e um agrônomo com outra plataforma no celular. Cada um nomeia o talhão do seu jeito.</p>
+      <p><b>O padrão de máquinas existe, e não basta.</b> O ISOBUS (ISO 11783) padroniza a comunicação entre trator e implemento, e marcas como John Deere, Case IH, New Holland, Valtra, Massey Ferguson, Stara e Jacto certificam equipamentos no Brasil. Ainda assim, a própria fundação que certifica o padrão (AEF) reconhece que, apesar do padrão comum, muitos implementos ainda exigem terminal próprio para usar todas as funções. E chicotes genéricos sem certificação corrompem o sinal no meio do talhão.</p>
+      <p><b>Falta a chave do talhão.</b> A Embrapa aponta a identificação do talhão de origem da área produtiva como o primeiro desafio da rastreabilidade digital. Sem um identificador comum de propriedade, talhão e safra, o dado da colhedora, o do sensor de solo e o da nota fiscal não se cruzam, e a análise que poderia ser feita não é.</p>
+      <p><b>A chave nacional já existe em parte.</b> O Cadastro Ambiental Rural (Lei 12.651/2012) dá a quase todo imóvel rural um registro eletrônico georreferenciado, já ligado ao sistema de crédito rural (SICOR) e usado pelo próprio ICR. <i>Proposta do autor:</i> usar como chave composta o número do CAR, o polígono do talhão e o ciclo da safra. Isso exige governança de dados que hoje ninguém assumiu, e é uma oportunidade clara para a cooperativa, que já registra a entrega de cada cooperado por safra.</p>
+      <p class="mini">Exemplo de por que a régua importa: um artigo de 2025 atribuiu ao IBGE que "52% dos imóveis rurais ainda não têm 4G e 5G". O número é o complemento do índice da ConectarAGRO (100% − 48,1%), não um dado do IBGE. O dado sem dono certo vira dado errado.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>ISO 11783; Lei 12.651/2012. <span class="tg t-d">Declaração</span>AEF, material institucional; Broto Notícias, 2026. <span class="tg t-p">Parcial</span>Embrapa, rastreabilidade digital (2024); Cryptoid, 2025. <span class="tg t-e">Estimativa</span>Chave composta CAR + talhão + safra.</span>
+    </div></div>
+
+    <div class="cap" id="c08"><div><div class="n">08</div></div><div>
+      <h3>Projeto de escritório não funciona na lavoura</h3>
+      <p>No escritório, o arquiteto assume energia estável, internet contínua e ambiente controlado. No campo, a premissa é a oposta: a rede cai, a energia oscila, o equipamento trabalha sob poeira e calor, e quem opera está com a mão suja dirigindo uma máquina.</p>
+      <p><b>O desenho começa pelo terreno.</b> Os programas que funcionam fazem levantamento antes de instalar. O Paraná planejou suas torres com estudos georreferenciados e análise de relevo; Santa Catarina fez estudos de topografia e diagnóstico de cobertura antes do Sinal Bom. Um caso de rede 4G privativa apresentado no Simpósio Brasileiro de Telecomunicações de 2024 mostra o método: antena a 62 metros, numa elevação de 766 metros, com predição de sinal numa área de 24 por 33,5 quilômetros, para até 1.350 dispositivos entre tratores, sensores e roteadores.</p>
+      <p><b>A regulação de rádio muda o alcance.</b> Redes LoRaWAN, de baixo consumo, operam no Brasil nas faixas de 902–907,5 MHz e 915–928 MHz (Ato Anatel 14.448). Um estudo da Unesp mostra que a restrição de tempo de transmissão nessa faixa elimina as taxas de dados mais lentas, as de maior alcance, e reduz a cobertura possível. A distância de catálogo não é a distância do campo.</p>
+      <p><b>O que serve ao grande não serve ao pequeno, mas o pequeno não precisa estar sozinho.</b></p>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Modelo</th><th>Exemplo</th><th>Escala</th><th>Régua</th></tr>
+          <tr><td>Rede privativa como serviço</td><td>Solis: 4G 700 MHz, torres de até 100 m, 50 SIMs, contrato de 5 anos, 100% despesa operacional</td><td>Usinas e grandes grupos</td><td><span class="tg t-d">Declaração</span></td></tr>
+          <tr><td>Rede privativa compartilhada</td><td>CPQD, Projeto SemeAr: uma rede 4G privativa em 250 MHz para 43 pequenos produtores em São Miguel Arcanjo (SP), com provedor local</td><td>Grupo de pequenos</td><td><span class="tg t-d">Declaração</span></td></tr>
+          <tr><td>Fibra por cooperativa de energia</td><td>Coprel: R$ 45 mi, 3.620 km, 14,5 mil propriedades. Marau: 386,5 km para 884 famílias</td><td>Cooperados de uma região</td><td><span class="tg t-d">Declaração</span></td></tr>
+          <tr><td>Satélite individual</td><td>Kit e mensalidade por propriedade</td><td>Casa isolada</td><td><span class="tg t-v">Verificável</span></td></tr>
+        </table>
+      </div>
+      <p style="margin-top:16px">Para o pequeno produtor, a unidade de projeto não é a propriedade: é o grupo. Na fibra da Coprel, o investimento médio foi de cerca de R$ 3,1 mil por propriedade, uma vez. Um kit de satélite com o plano mais barato custa cerca de R$ 4,7 mil no primeiro ano, e a mensalidade continua (contas C11 e C16).</p>
+      <span class="fonte"><span class="tg t-d">Declaração</span>Governo do Paraná (AEN); Governo de SC (NSC, 2026); Solis (Mobile Time, 17/12/2024); CPQD (Teletime, 03/04/2023); Coprel (MundoCoop; OCB na Câmara, 2022). <span class="tg t-v">Verificável</span>Ato Anatel 14.448. <span class="tg t-p">Parcial</span>SBrT 2024; Unesp (AU915).</span>
+    </div></div>
+
+    <div class="cap" id="c09"><div><div class="n">09</div></div><div>
+      <h3>Anúncio é vitrine. Execução é método</h3>
+      <p><b>Rodovias.</b> Em 2021, o governo falava em cobrir cerca de 48 mil quilômetros de rodovias federais com 4G como contrapartida do leilão do 5G, e o edital previa 27 mil. Em março de 2024, a Anatel informou à ANTT que não havia obrigação de cobertura de rodovias vigente para nenhuma vencedora. O compromisso voltou no leilão de 700 MHz de maio de 2026 (6,5 mil quilômetros, prazo até 2030). Em outubro de 2026, veio a Política Nacional de Conectividade em Rodovias: de 27,2 mil para 57,1 mil quilômetros conectados até 2030. As parcelas listadas somam cerca de 32,6 mil quilômetros, não os 30 mil do título, e o instrumento legal não foi citado.</p>
+      <p><b>Torres.</b> O acordo do Paraná com a Claro aparece como 378, 382 ou 386 torres, conforme a publicação oficial. O coordenador do programa estima 70% de conectividade rural porque "a maioria das torres ainda não foi computada pela Anatel".</p>
+      <p><b>Programas.</b> O Sinal Bom, de Santa Catarina, aparece como R$ 830 milhões na lei e no governo, e como R$ 770 milhões na aprovação legislativa noticiada pela imprensa especializada.</p>
+      <p><b>Empresas.</b> A meta de hectares de 2026 da operadora líder virou "mercado mais desafiador". A base de assinantes declarada pela Starlink difere da registrada na Anatel.</p>
+      <p class="mini">Nenhuma dessas diferenças prova erro. Todas mostram por que o número precisa de dono, data e régua antes de entrar numa decisão.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>Anatel à ANTT (Teletime, 12/03/2024); leilão de 700 MHz (Agência Gov, 04/05/2026); Lei SC 19.936/2026. <span class="tg t-d">Declaração</span>MCom (Teletime, 25/10/2021); Política de Rodovias (Teletime, 15/10/2026); Governo do Paraná (AEN, 2024–2025); Teletime, 19/06/2026.</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- PARTE II -->
+<section class="alt" id="p2">
+  <div class="wrap narrow">
+    <div class="parte">Parte II · Os números</div>
+    <h2>O que os números públicos mostram</h2>
+    <div class="nota"><b>O pano de fundo de 2026.</b> O PIB do agronegócio deve somar R$ 3,13 trilhões (R$ 1,88 trilhão agrícola e R$ 1,25 trilhão pecuário), e a participação no PIB do país cai de 25,2% para 22,8%. A projeção anual é de queda de 13,7% no ramo agrícola, puxada por preços, e alta de 2,8% na pecuária. Com margem apertada, conectividade só entra no orçamento se provar retorno, e retorno só se prova medindo o dado que chegou.
+      <span class="fonte"><span class="tg t-v">Verificável</span>Cepea/Esalq e CNA, 05/08/2026; CNA, Radar Macroeconômico, 28/08/2026.</span></div>
+
+    <div class="cap" id="c10"><div><div class="n">10</div></div><div>
+      <h3>A área cresceu 81%. O município, 8%</h3>
+      <p>Na edição de abril de 2025 do ICR, a área agrícola com 4G ou 5G passou de 18,7% para 33,9% em um ano. No mesmo período, o índice médio por município foi de 0,455 para 0,493, avanço que a própria ConectarAGRO chamou de tímido. O sinal avançou onde já havia infraestrutura: Sul, Sudeste e áreas próximas a cidades e rodovias.</p>
+      <div class="card">
+        <div class="barra l"><div class="rot"><span>Área agrícola com 4G/5G: 18,7% → 33,9%</span><span>+81%</span></div><div class="trilho"><div class="enc" style="width:81%"></div></div></div>
+        <div class="barra t"><div class="rot"><span>ICR médio por município: 0,455 → 0,493</span><span>+8%</span></div><div class="trilho"><div class="enc" style="width:8%"></div></div></div>
+        <div class="barra"><div class="rot"><span>ICR do Paraná, depois das torres por ICMS: 0,519 → 0,764</span><span>+47%</span></div><div class="trilho"><div class="enc" style="width:47%"></div></div></div>
+        <span class="fonte"><span class="tg t-p">Parcial</span>ConectarAGRO/UFV (Teletime, 30/04/2025 e 09/10/2024). <span class="tg t-d">Declaração</span>Governo do Paraná sobre o ICR estadual (AEN). Não há medição pública de 2026: o "mais de 33%" da Agrishow de mai/2026 refere-se a 2025.</span>
+      </div>
+      <p style="margin-top:16px">O Paraná mostra que a política pública move o índice quando paga a torre. Mostra também o limite do índice: o governo estima estar perto de 70% de cobertura rural, acima do que a base da Anatel registra, porque as torres novas ainda não entraram na conta.</p>
+    </div></div>
+
+    <div class="cap" id="c11"><div><div class="n">11</div></div><div>
+      <h3>O domicílio e o estabelecimento</h3>
+      <p>A PNAD mede o domicílio rural. Em 2025, 88% deles tinham acesso à internet, mas o sinal de celular funcionava em 68%, contra 96,1% na área urbana. O indicador rural caiu de 67,4% em 2023 para 65,8% em 2024 e subiu para 68% em 2025, sem recuperar o nível de 2021.</p>
+      <div class="card">
+        <h3 style="font-size:16px">Domicílios rurais com rede móvel funcionando</h3>
+        <div class="barra"><div class="rot"><span>2023</span><span>67,4%</span></div><div class="trilho"><div class="enc" style="width:67.4%"></div></div></div>
+        <div class="barra t"><div class="rot"><span>2024</span><span>65,8%</span></div><div class="trilho"><div class="enc" style="width:65.8%"></div></div></div>
+        <div class="barra"><div class="rot"><span>2025</span><span>68,0%</span></div><div class="trilho"><div class="enc" style="width:68%"></div></div></div>
+        <div class="barra l"><div class="rot"><span>Área urbana, 2025</span><span>96,1%</span></div><div class="trilho"><div class="enc" style="width:96.1%"></div></div></div>
+        <span class="fonte"><span class="tg t-v">Verificável</span>IBGE, PNAD Contínua TIC 2023, 2024 e 2025 (divulgada em 02/07/2026).</span>
+      </div>
+      <p style="margin-top:18px">O Censo Agropecuário mede o estabelecimento. Em 2017, 1.425.323 produtores declararam acesso à internet, 28,1% dos 5,07 milhões de estabelecimentos. Na agricultura familiar, 74,3% não tinham acesso, e a diferença regional era de quase três vezes: cerca de 15% dos estabelecimentos familiares do Norte tinham internet, contra 42,4% no Sul. O próximo censo é a única base que dirá quantas unidades produtivas estão conectadas hoje.</p>
+      <p>Em contraste, a 9ª Pesquisa ABMRA (set/2025) diz que 98% das propriedades têm internet, mesmo que só pelo celular. Mede se quem decide acessa a internet, não se a operação está conectada.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>IBGE, Censo Agropecuário 2017. <span class="tg t-p">Parcial</span>Cepal/estudo sobre agricultura familiar com base no Censo (2024); AgroAmigo Net (2025); ABMRA, set/2025.</span>
+    </div></div>
+
+    <div class="cap" id="c12"><div><div class="n">12</div></div><div>
+      <h3>As culturas</h3>
+      <div class="g2">
+        <div class="card">
+          <h3 style="font-size:16px">Soja: área com 4G/5G</h3>
+          <div class="barra l"><div class="rot"><span>Paraná</span><span>72%</span></div><div class="trilho"><div class="enc" style="width:72%"></div></div></div>
+          <div class="barra"><div class="rot"><span>São Paulo</span><span>68,8%</span></div><div class="trilho"><div class="enc" style="width:68.8%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Santa Catarina</span><span>58,7%</span></div><div class="trilho"><div class="enc" style="width:58.7%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Rio Grande do Sul</span><span>46%</span></div><div class="trilho"><div class="enc" style="width:46%"></div></div></div>
+          <div class="barra t"><div class="rot"><span>Média nacional</span><span>33,1%</span></div><div class="trilho"><div class="enc" style="width:33.1%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Goiás</span><span>23%</span></div><div class="trilho"><div class="enc" style="width:23%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Mato Grosso do Sul</span><span>19,8%</span></div><div class="trilho"><div class="enc" style="width:19.8%"></div></div></div>
+          <div class="barra t"><div class="rot"><span>Mato Grosso, maior produtor</span><span>18,15%</span></div><div class="trilho"><div class="enc" style="width:18.15%"></div></div></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px">Café, cana e irrigação</h3>
+          <div class="barra l"><div class="rot"><span>Café, Paraná</span><span>81,8%</span></div><div class="trilho"><div class="enc" style="width:81.8%"></div></div></div>
+          <div class="barra t"><div class="rot"><span>Café, média</span><span>69%</span></div><div class="trilho"><div class="enc" style="width:69%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Café, Minas Gerais</span><span>67,8%</span></div><div class="trilho"><div class="enc" style="width:67.8%"></div></div></div>
+          <div class="barra l"><div class="rot"><span>Cana, Tocantins</span><span>99%</span></div><div class="trilho"><div class="enc" style="width:99%"></div></div></div>
+          <div class="barra t"><div class="rot"><span>Cana, média</span><span>66%</span></div><div class="trilho"><div class="enc" style="width:66%"></div></div></div>
+          <div class="barra"><div class="rot"><span>Área de pivôs coberta</span><span>28,26%</span></div><div class="trilho"><div class="enc" style="width:28.26%"></div></div></div>
+          <div class="barra t"><div class="rot"><span>Pivôs 100% cobertos</span><span>13,55%</span></div><div class="trilho"><div class="enc" style="width:13.55%"></div></div></div>
+        </div>
+      </div>
+      <p style="margin-top:18px">Em Sorriso (MT), município símbolo da soja, 21% da área de soja está coberta. No Norte e no Matopiba, a cobertura fica em muitos casos abaixo de 15%. O estado que mais produz tem a menor cobertura entre os grandes produtores. A cana, com usinas pagando a rede, tem o dobro da cobertura da soja.</p>
+      <span class="fonte"><span class="tg t-p">Parcial</span>ConectarAGRO/UFV, estudo da soja (2025) e ICR 2025.</span>
+    </div></div>
+
+    <div class="cap" id="c13"><div><div class="n">13</div></div><div>
+      <h3>Quem é o agro conectado</h3>
+      <p>Juntando as bases deste estudo, o perfil de quem está conectado (e de quem não está) aparece com nitidez. O quadro é uma síntese do autor; cada linha tem a sua fonte.</p>
+      <div class="tabwrap card">
+        <table class="perfil">
+          <tr><th>Dimensão</th><th>Mais conectado</th><th>Menos conectado</th></tr>
+          <tr><td>Cultura</td><td>Cana (66%), café (69%): cadeias com agroindústria que paga a rede</td><td>Soja de fronteira (MT 18%), pivôs (28% da área)</td></tr>
+          <tr><td>Região</td><td>Sul e Sudeste; Paraná com política ativa</td><td>Norte e Matopiba (muitas vezes &lt;15%); Nordeste com ICR estadual entre 0,22 e 0,56 (2023)</td></tr>
+          <tr><td>Porte e renda</td><td>Grupos com escala para co-investir ou contratar rede privativa</td><td>Agricultura familiar: 77% dos estabelecimentos, 74,3% sem internet em 2017</td></tr>
+          <tr><td>Quem paga</td><td>Usina, grupo, fabricante de máquina, estado via ICMS</td><td>Produtor sozinho, sem pagador com escala</td></tr>
+          <tr><td>Localização</td><td>Perto de cidades e rodovias</td><td>Municípios com maior população rural, onde o satélite já tem 12,8% dos acessos fixos</td></tr>
+          <tr><td>Atividade</td><td>Lavoura mecanizada com telemetria embarcada</td><td>Pecuária extensiva: o brinco eletrônico precisa de rede onde o boi está</td></tr>
+          <tr><td>Ponto da propriedade</td><td>A sede</td><td>Talhão, curral, pivô, armazém</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:16px">Na pecuária, o problema tem escala própria. Um executivo do setor resume que só com 4G não se alcança o rebanho de 235 milhões de animais. Por isso surgem brincos com conexão por satélite, que ampliam a cobertura de 15 para até 1.000 hectares por antena.</p>
+      <p class="mini">O recorte por distância das capitais, sugerido em uma das pesquisas de apoio, não foi encontrado em fonte verificável. O estudo usa em seu lugar o grau de ruralidade do município e a proximidade de cidades e rodovias, que têm base na Anatel e no índice da ConectarAGRO.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>IBGE, Censo 2017; Anatel (Poder360, mar/2026). <span class="tg t-p">Parcial</span>ConectarAGRO/UFV; Cadernos de Agroecologia (ICR Nordeste, 2023). <span class="tg t-d">Declaração</span>iBoi (AgFeed); Instabov (TI Inside, 26/06/2026). <span class="tg t-e">Estimativa</span>Síntese do quadro.</span>
+    </div></div>
+
+    <div class="cap" id="c14"><div><div class="n">14</div></div><div>
+      <h3>A operadora: meta e entrega</h3>
+      <p>A TIM é a operadora que mais divulga números de cobertura no agro e serve de termômetro. Saiu de 16 milhões de hectares no fim de 2023 para 20 milhões em 2024 e mais de 26 milhões em 2025. Em 2024 e em 2025, a meta anunciada para 2026 era de 32 milhões. Em 2026, chegou a 27,3 milhões, não divulgou meta e o diretor da área disse que o mercado está mais desafiador.</p>
+      <div class="card">
+        <div class="barra"><div class="rot"><span>Fim de 2023</span><span>16 mi ha</span></div><div class="trilho"><div class="enc" style="width:50%"></div></div></div>
+        <div class="barra"><div class="rot"><span>Fim de 2024</span><span>20 mi ha</span></div><div class="trilho"><div class="enc" style="width:62.5%"></div></div></div>
+        <div class="barra"><div class="rot"><span>2025</span><span>26 mi ha</span></div><div class="trilho"><div class="enc" style="width:81.25%"></div></div></div>
+        <div class="barra l"><div class="rot"><span>2026, realizado</span><span>27,3 mi ha</span></div><div class="trilho"><div class="enc" style="width:85.3%"></div></div></div>
+        <div class="barra t"><div class="rot"><span>2026, meta anunciada em 2024 e 2025</span><span>32 mi ha</span></div><div class="trilho"><div class="enc" style="width:100%"></div></div></div>
+        <p class="mini" style="margin-top:10px">Diferença de 4,7 milhões de hectares (conta C5). A própria TIM estima cerca de 80 milhões de hectares de agricultura e 300 milhões de pecuária no país.</p>
+        <span class="fonte"><span class="tg t-d">Declaração</span>TIM: Teletime, 07/05/2024 e 24/06/2025; Safras, 2025; AgFeed e Bloomberg Línea, 2026.</span>
+      </div>
+    </div></div>
+
+    <div class="cap" id="c15"><div><div class="n">15</div></div><div>
+      <h3>O satélite é estável?</h3>
+      <p>A Starlink passou a TIM em acessos de banda larga fixa em agosto de 2026 (936,8 mil contra 929,9 mil) e chegou a 994 mil em setembro. Ainda assim, o satélite responde por cerca de 2% da banda larga fixa do país, e a empresa já tem mais assinantes em municípios urbanizados (348 mil) que nos de baixa urbanização (213 mil). Nas áreas rurais, a Ookla estima participação de 9,34%, acima de Claro (6,52%) e Vivo (5,4%).</p>
+      <div class="card">
+        <h3 style="font-size:16px">Desempenho medido no Brasil (Ookla, 2026)</h3>
+        <div class="barra l"><div class="rot"><span>Download mediano na madrugada</span><span>149,5 Mbps</span></div><div class="trilho"><div class="enc" style="width:71%"></div></div></div>
+        <div class="barra t"><div class="rot"><span>Download mediano por volta das 13h</span><span>90,6 Mbps</span></div><div class="trilho"><div class="enc" style="width:43%"></div></div></div>
+        <div class="barra"><div class="rot"><span>Upload médio, junho</span><span>18,62 Mbps</span></div><div class="trilho"><div class="enc" style="width:9%"></div></div></div>
+        <div class="barra"><div class="rot"><span>Mediana de toda a banda larga fixa (3º tri/2025)</span><span>210,8 Mbps</span></div><div class="trilho"><div class="enc" style="width:100%"></div></div></div>
+        <p class="mini" style="margin-top:10px">A variação ao longo do dia caiu de 48,9% para 29,6% entre o 3º tri/2025 e o 2º tri/2026, e o <i>jitter</i> subiu de cerca de 6,5 ms para 9 ms no horário comercial.</p>
+      </div>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Grau de ruralidade do município</th><th>Participação da Starlink na banda larga fixa</th></tr>
+          <tr><td>Menos de 1% da população rural</td><td class="num">0,4%</td></tr>
+          <tr><td>1% a 10%</td><td class="num">2,7%</td></tr>
+          <tr><td>10% a 25%</td><td class="num">6,9%</td></tr>
+          <tr><td>Mais de 75% (hiper-rurais)</td><td class="num">12,8%</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:16px"><b>Resposta curta:</b> o satélite é estável o bastante para a sede isolada e excelente como segunda rota de outra natureza. Não é rede de sensores no talhão, depende de energia e divide capacidade justamente no horário de trabalho. Custa a partir de R$ 189 por mês no plano de 100 Mbps (áreas selecionadas) ou R$ 249 no plano sem limite de velocidade, mais o kit (R$ 2.400 o padrão; R$ 499 o Mini X), segundo a página da empresa em novembro de 2026.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>Anatel (Canaltech, nov/2026; Poder360, mar/2026). <span class="tg t-p">Parcial</span>Ookla (DCD, Teletime 29/07/2026, Canaltech, Tecnoblog). <span class="tg t-d">Declaração</span>Starlink, preços (Compre Rural, 08/11/2026).</span>
+    </div></div>
+
+    <div class="cap" id="c16"><div><div class="n">16</div></div><div>
+      <h3>O dinheiro: anunciado, aprovado, contratado</h3>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Iniciativa</th><th>Número</th><th>Estágio</th><th>Régua</th></tr>
+          <tr><td>Esalq/MAPA (2021), cenário 1: modernizar 4,4 mil torres</td><td class="num">23% → 48%</td><td>Cenário. +R$ 47,56 bi no VBP</td><td><span class="tg t-e">Estimativa</span></td></tr>
+          <tr><td>Esalq/MAPA (2021), cenário 2: 15.182 torres novas</td><td class="num">→ 90%</td><td>Cenário em 4 anos. +R$ 101,47 bi no VBP</td><td><span class="tg t-e">Estimativa</span></td></tr>
+          <tr><td>FUST via BNDES</td><td class="num">R$ 2 bi</td><td>Aprovado (mai/2025); R$ 2,5 bi contratados no total do fundo; 490 provedores (ago/2026)</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>FUST Automático Crédito Conectividade</td><td class="num">R$ 2 mi</td><td>Por cliente a cada 12 meses; só provedores pequenos e médios; até 5 anos; 1,45% a.a. + até 7% a.a. do agente</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>Leilão de 700 MHz</td><td class="num">R$ 2 bi</td><td>Contratado (mai/2026); 864 localidades e 6,5 mil km até 2030</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>Política Nacional de Conectividade em Rodovias</td><td class="num">27,2 → 57,1 mil km</td><td>Anunciada (out/2026); linhas do FUST em 2027</td><td><span class="tg t-d">Declaração</span></td></tr>
+          <tr><td>Paraná, Conectividade Rural (ICMS)</td><td class="num">&gt;500 torres</td><td>359 instaladas até o fim de 2025; meta de 100% rural em 2026; Vivo soma 411 sites (R$ 192 mi)</td><td><span class="tg t-d">Declaração</span></td></tr>
+          <tr><td>Santa Catarina, Sinal Bom</td><td class="num">R$ 830 mi</td><td>Lei de jun/2026: até R$ 580 mi para 688 ERBs e R$ 250 mi para banda larga fixa; o projeto previa desconto de até 90% em postes rurais</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>Minas, Alô, Minas! fase III (ICMS)</td><td class="num">até 140 antenas</td><td>Em implantação; TIM e CNH: R$ 77 mi, 97 torres</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>Goiás, Cidadão Tech Campo (satélite)</td><td class="num">92 antenas</td><td>Instaladas; meta de 221 localidades em 2026</td><td><span class="tg t-v">Verificável</span></td></tr>
+          <tr><td>Banco Mundial e IICA, AgriConnect</td><td class="num">US$ 3 bi</td><td>Mobilização para América do Sul e Caribe (abr/2026); parcela do Brasil não divulgada</td><td><span class="tg t-d">Declaração</span></td></tr>
+        </table>
+      </div>
+      <p style="margin-top:16px">Os cenários de 2021 usam uma régua (qualquer sinal, 2G a 4G) diferente da do ICR (só 4G e 5G). A comparação direta não é possível, e esse é o ponto: quatro anos depois, ninguém mediu de novo o indicador que o governo usou para estimar o ganho. Em ordem de grandeza, as 15.182 torres do cenário 2 custariam cerca de R$ 12 bilhões ao custo das torres de Minas em 2026 (conta C7), contra um ganho estimado de R$ 101 bilhões por ano.</p>
+      <span class="fonte">Fontes detalhadas na seção 28.</span>
+    </div></div>
+
+    <div class="cap" id="c17"><div><div class="n">17</div></div><div>
+      <h3>O ecossistema: muito software, pouco caminho</h3>
+      <p>O Radar Agtech Brasil 2025 contou 2.075 agtechs, 5% a mais que no ano anterior, crescimento que os autores leem como sinal de maturidade e desaceleração; 83% já usam inteligência artificial. A pesquisa da McKinsey com 750 produtores mostra o uso de ferramentas digitais passando de 42% em 2022 para 55% em 2024. Uma pesquisa de Embrapa, Sebrae e INPE registrou que 84% dos produtores usam ao menos uma tecnologia digital, mas quase 41% dizem não saber qual tecnologia é a mais apropriada.</p>
+      <p>As empresas que vendem resultado no campo já entenderam que precisam levar a rede junto. A Solinftec instala torres próprias nas propriedades que atende e diz que sua inteligência artificial opera sem depender do 4G. A Datora (hoje Arqia) oferece um chip que funciona tanto na rede privada da fazenda quanto nas redes públicas. Na pecuária, empresas de brincos eletrônicos passaram a vender conectividade por assinatura, e uma delas propõe usar o rastreamento como garantia em financiamento.</p>
+      <p class="mini">Como as afirmações sobre empresas vêm delas mesmas, ficam como declaração. Elas mostram um padrão, não um ranking.</p>
+      <span class="fonte"><span class="tg t-p">Parcial</span>Radar Agtech Brasil 2025 (24/03/2026); McKinsey, "A mente do agricultor brasileiro 2024"; Embrapa, Sebrae e INPE (2020–2021). <span class="tg t-d">Declaração</span>Solinftec (Canal Rural; site); Datora/Arqia (AgFeed); UP2Tech e Instabov (AgFeed; TI Inside).</span>
+    </div></div>
+
+    <div class="cap" id="c18"><div><div class="n">18</div></div><div>
+      <h3>Lá fora: Austrália e Estados Unidos</h3>
+      <p><b>Austrália.</b> O On Farm Connectivity Program reservou A$ 53 milhões em três rodadas (2023–2026). O dinheiro vai como reembolso de até 50% do equipamento, por meio de fornecedores credenciados (364 na segunda rodada). As duas primeiras rodadas pagaram mais de A$ 30,5 milhões a cerca de 2.900 produtores, média de A$ 10,5 mil cada.</p>
+      <p><b>Estados Unidos.</b> A Lei Agrícola de 2018 criou uma força-tarefa na FCC, com a meta de conectividade confiável em 95% das terras agrícolas até 2025. As recomendações insistem em validar os mapas oficiais com a experiência real do usuário, em metas de construção por área geográfica e não por população, e em redirecionar o programa ReConnect, desenhado para domicílios, para a conectividade dentro da fazenda. O ReConnect liberou cerca de US$ 4 bilhões em quatro anos, para cerca de 650 mil pessoas, segundo o próprio USDA.</p>
+      <p class="quote" style="font-size:22px">Os dois países chegaram à mesma conclusão: o mapa não basta, e o dinheiro precisa chegar até a porteira, por meio de quem instala.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>Department of Infrastructure e business.gov.au (Austrália); FCC, relatórios da Precision Ag Connectivity Task Force (2021, 2022, 2024) e ata de 05/12/2024.</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- PARTE III -->
+<section id="p3">
+  <div class="wrap narrow">
+    <div class="parte">Parte III · O que precisa existir</div>
+    <h2 id="c19">Sete requisitos de contratação</h2>
+    <p>Valem para quem contrata: cooperativa, revenda, agroindústria ou produtor. Nenhum depende de tecnologia nova. Todos dependem de alguém assumir o caminho inteiro.</p>
+    <div class="reqs">
+      <div class="req"><div class="n">1</div><div><h3>Inventário por unidade, antes de contratar</h3><p>Cada balança, pivô, armazém e entreposto com o link que de fato usa, a energia que o alimenta e quem responde por ele.</p><div class="pista">Exija: o inventário declarado e o medido em campo, lado a lado.</div></div></div>
+      <div class="req"><div class="n">2</div><div><h3>Levantamento de campo e medição no horário que importa</h3><p>Relevo, altura de antena e predição de sinal antes do projeto; teste de capacidade no pico da colheita, não às 10 da manhã de um dia parado.</p><div class="pista">Exija: o estudo de cobertura e o relatório de medição no pico.</div></div></div>
+      <div class="req"><div class="n">3</div><div><h3>SLA pelo dado entregue</h3><p>O contrato mede o registro sincronizado, não só o link no ar. Cópia local enquanto o dado não chega e envio programado fora do pico.</p><div class="pista">Exija: o indicador de dado entregue (seção 23) por unidade.</div></div></div>
+      <div class="req"><div class="n">4</div><div><h3>Contingência de outra rota e outro meio</h3><p>Dois chips da mesma antena não são redundância. Segunda via de outra operadora, outro caminho físico ou satélite, com troca automática e alerta.</p><div class="pista">Exija: o desenho da contingência e quem monitora a troca.</div></div></div>
+      <div class="req"><div class="n">5</div><div><h3>Energia no escopo</h3><p>Autonomia para rádio, roteador e antena em cada ponto crítico, dimensionada para a cauda das interrupções, com proteção contra surtos.</p><div class="pista">Exija: as horas de autonomia por ponto.</div></div></div>
+      <div class="req"><div class="n">6</div><div><h3>Configuração e chave de dados nascidas do negócio</h3><p>Nenhum equipamento fica com configuração de fábrica; a configuração-base é registrada. Todo dado sai identificado por propriedade, talhão e safra.</p><div class="pista">Exija: a configuração-base documentada e o padrão de chave dos dados.</div></div></div>
+      <div class="req"><div class="n">7</div><div><h3>Um responsável pelo caminho inteiro</h3><p>Operadora, provedor, concessionária e integrador continuam existindo. Falta quem responda pela soma: um curador da conectividade, com autoridade para cobrar cada camada.</p><div class="pista">Exija: um nome que responda pela balança até o sistema.</div></div></div>
+    </div>
+
+    <div class="cap" id="c20" style="margin-top:40px"><div><div class="n">20</div></div><div>
+      <h3>Arquitetura agro-nativa</h3>
+      <p>Uma solução para o campo precisa ser desenhada assumindo que a rede vai cair. Seis princípios separam a arquitetura agro-nativa da corporativa:</p>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Dimensão</th><th>Arquitetura corporativa</th><th>Arquitetura agro-nativa</th></tr>
+          <tr><td>Conectividade</td><td>Sempre conectada, síncrona</td><td>Funciona desconectada; fila local e sincronização quando houver janela</td></tr>
+          <tr><td>Processamento</td><td>Centralizado na nuvem</td><td>Decisão crítica na borda (máquina, gateway); para a nuvem sobem eventos e exceções</td></tr>
+          <tr><td>Chave dos dados</td><td>Cliente e transação</td><td>Propriedade, talhão (polígono), safra e tempo</td></tr>
+          <tr><td>Integração</td><td>APIs homogêneas</td><td>Adaptadores para ISOBUS, rádio de sensores, arquivos de mapa e APIs fechadas</td></tr>
+          <tr><td>Infraestrutura</td><td>Data center e link único</td><td>Hardware industrial, autonomia de energia, múltiplos links com troca automática</td></tr>
+          <tr><td>Uso</td><td>Tela rica, escritório</td><td>Alto contraste, botões grandes, voz, alertas por exceção</td></tr>
+        </table>
+      </div>
+      <div class="camadas">
+        <div class="c4"><b>4 · Nuvem e dados</b><span>Normalização para a chave comum, banco geoespacial e de séries temporais, análise e IA, conectores com fabricantes e ERP.</span></div>
+        <div class="c3"><b>3 · Transporte</b><span>Fibra na sede, 4G 700 MHz público ou privativo, satélite como segunda rota; troca automática e túnel cifrado.</span></div>
+        <div class="c2"><b>2 · Borda</b><span>Gateway de sensores, computador de bordo, aplicativo que funciona sem rede; fila local e cópia do dado.</span></div>
+        <div class="c1"><b>1 · Campo</b><span>Sensores de solo e clima, máquinas, pivôs e bombas, brincos e colares; energia solar e proteção contra surtos.</span></div>
+      </div>
+      <div class="card" style="background:var(--mata);color:var(--areia);border:none">
+        <div class="parte" style="color:var(--lima)">Para o fornecedor de software</div>
+        <h3 style="font-family:var(--serif);font-size:22px">Cinco perguntas eliminatórias</h3>
+        <ol style="margin:12px 0 0 20px;font-size:15.5px">
+          <li>Com Wi-Fi e 4G desligados, o usuário abre o aplicativo, vê os mapas e registra uma ocorrência completa?</li>
+          <li>Se o envio cair no meio, o sistema retoma de onde parou, sem duplicar registros?</li>
+          <li>Como a plataforma importa o mapa de colheita de uma máquina sem internet na cabine?</li>
+          <li>Os mapas de satélite e drone abrem numa conexão lenta, carregando só o trecho que está na tela?</li>
+          <li>Todo dado gerado fica amarrado a uma safra e a um talhão, para permitir histórico de vários anos?</li>
+        </ol>
+      </div>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Princípios e camadas como modelo de referência do autor, consolidado a partir de pesquisa de apoio e de práticas abertas de mercado (ISOBUS, MQTT, LoRaWAN, padrões geoespaciais do OGC e da IETF).</span>
+    </div></div>
+
+    <div class="cap" id="c21"><div><div class="n">21</div></div><div>
+      <h3>Que tecnologia para que perfil</h3>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Perfil</th><th>Ponto de partida</th><th>Segunda rota</th><th>Rede no talhão</th><th>Quem organiza</th></tr>
+          <tr><td>Grande grupo, área contínua</td><td>4G 700 MHz em co-investimento ou rede privativa como serviço</td><td>Fibra na sede ou satélite</td><td>4G, NB-IoT/LTE-M</td><td>O próprio grupo</td></tr>
+          <tr><td>Médio produtor perto de cidade ou rodovia</td><td>Cobertura pública existente, validada por medição</td><td>Satélite ou rádio de provedor local</td><td>LoRaWAN ou Wi-Fi de longo alcance</td><td>Revenda ou integrador credenciado</td></tr>
+          <tr><td>Pequenos produtores de uma mesma região</td><td>Fibra ou rede privativa compartilhada pela cooperativa</td><td>Satélite comunitário</td><td>LoRaWAN da cooperativa</td><td>Cooperativa</td></tr>
+          <tr><td>Propriedade isolada</td><td>Satélite</td><td>4G onde houver</td><td>Sensores com armazenamento local</td><td>Programa público ou cooperativa</td></tr>
+          <tr><td>Pecuária extensiva</td><td>4G ou satélite na sede</td><td>Satélite</td><td>Brincos via LoRaWAN, NB-IoT ou satélite; leitura nos bebedouros</td><td>Frigorífico, cooperativa ou empresa de brincos</td></tr>
+        </table>
+      </div>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Matriz do autor. Exemplos de cada modelo nas seções 02, 08, 13 e 17.</span>
+    </div></div>
+
+    <div class="cap" id="c22"><div><div class="n">22</div></div><div>
+      <h3>Níveis de maturidade do agro conectado</h3>
+      <p>Um jeito simples de a cooperativa classificar cada unidade e cada cooperado, e de medir evolução:</p>
+      <div class="niveis">
+        <div class="n0"><b>0</b><span>Desconectado</span>Sem acesso, ou só celular de quem decide.</div>
+        <div class="n1"><b>1</b><span>Sede</span>Internet na casa e no escritório. O dado do campo vai no papel ou no WhatsApp.</div>
+        <div class="n2"><b>2</b><span>Pontos críticos</span>Balança, armazém e pivôs principais com link, ainda sem contingência nem energia garantida.</div>
+        <div class="n3"><b>3</b><span>Operação</span>Talhão e máquinas cobertos, segunda rota, autonomia de energia, configuração registrada.</div>
+        <div class="n4"><b>4</b><span>Dado entregue</span>Chave comum de talhão e safra, indicador de dado entregue medido e cobrado em contrato.</div>
+      </div>
+      <p class="mini" style="margin-top:12px">Pelas pesquisas da seção 03, a maior parte dos produtores está nos níveis 0 e 1. A pergunta para o fornecedor de tecnologia é em que nível ele precisa que o cliente esteja para entregar o que promete.</p>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Modelo do autor.</span>
+    </div></div>
+
+    <div class="cap" id="c23"><div><div class="n">23</div></div><div>
+      <h3>Um indicador para o dado entregue</h3>
+      <p>Se nenhum indicador público mede o que chega, a cooperativa pode medir o seu. A proposta é simples e auditável:</p>
+      <div class="formula">
+        <b>IDE: índice de dado entregue, por unidade e por janela de operação</b>
+        <code>IDE = registros recebidos no sistema dentro do prazo ÷ registros gerados no campo</code>
+        Prazo: definido pelo negócio (por exemplo, 15 minutos para pesagem, 24 horas para telemetria de máquina). Janela: o período crítico, como a colheita. Meta sugerida para contrato: IDE acima de 99% fora do pico e acima de 95% no pico, com multa por unidade abaixo da meta.
+      </div>
+      <p style="margin-top:14px">O IDE desloca a conversa de "o link estava no ar" para "o dado chegou", e transforma a seção 06 em contrato: cada etapa pode ser cobrada porque o resultado final é medido.</p>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Indicador e metas propostos pelo autor; precisam de calibração em piloto.</span>
+    </div></div>
+
+    <div class="cap" id="c24"><div><div class="n">24</div></div><div>
+      <h3>Onde estão as oportunidades</h3>
+      <div class="tabwrap card">
+        <table>
+          <tr><th>Lacuna</th><th>Oportunidade</th><th>Evidência</th></tr>
+          <tr><td>Ninguém responde pelo caminho inteiro</td><td>Curadoria e operação remota da rede rural: monitorar bateria, rádio e tráfego e acionar técnico regional antes da colheita parar</td><td>Rede privativa vendida como serviço já existe (Solis); falta para o médio e o pequeno</td></tr>
+          <tr><td>Frota misturada e máquinas antigas</td><td>Integração de dados de várias marcas e de legado numa chave comum</td><td>Terminais próprios ainda exigidos apesar do ISOBUS (AEF)</td></tr>
+          <tr><td>Sem banda no talhão</td><td>Processamento na borda, com diagnóstico offline e envio de poucos kilobytes</td><td>Fornecedores já declaram IA que opera sem 4G (Solinftec)</td></tr>
+          <tr><td>Pequeno produtor e culturas perenes fora do foco</td><td>Pacotes fechados por cadeia (café, leite, fruta), vendidos pela cooperativa e pela revenda</td><td>74,3% da agricultura familiar sem internet em 2017; 41% não sabem qual tecnologia usar</td></tr>
+          <tr><td>Caixa sazonal do produtor</td><td>Conectividade paga na safra (barter, CPR) e dados de campo como base para crédito e seguro</td><td>Brincos como garantia em financiamento; seguro paramétrico limitado pelo "risco de base" da estação distante</td></tr>
+        </table>
+      </div>
+      <p class="mini" style="margin-top:10px">O seguro paramétrico paga automaticamente quando um índice (chuva, temperatura) atinge o gatilho. Seu maior problema no Brasil é a estação meteorológica longe da lavoura. Uma estação conectada na propriedade reduz esse risco: conectividade vira também instrumento financeiro. Apenas cerca de 3% da área plantada tem seguro agrícola, segundo análise publicada em novembro de 2026.</p>
+      <span class="fonte"><span class="tg t-e">Estimativa</span>Leitura do autor. <span class="tg t-d">Declaração</span>UP2Tech (AgFeed); Solinftec; Solis. <span class="tg t-p">Parcial</span>Agrolink e Revista Apólice (risco de base); O Estado de S. Paulo, 09/11/2026 (3% da área).</span>
+    </div></div>
+
+    <div class="cap" id="c25"><div><div class="n">25</div></div><div>
+      <h3>Onde a cooperativa entra</h3>
+      <p><b>A lei mudou.</b> A Lei 15.324, de 6 de janeiro de 2026, assegura que cooperativas prestem serviços de telecomunicações, atendam não cooperados e acessem o FUST. A Coprel, cuja operação de telecom já atendia mais de 47 mil clientes, foi a primeira a ajustar o estatuto. Outras estudam operar como operadora móvel virtual.</p>
+      <p><b>O precedente existe.</b> As 24 cooperativas do Sistema Fecoergs, no Rio Grande do Sul, já fizeram cerca de 70 mil ligações de fibra no campo, usando postes e redes de energia que já eram delas. Em julho de 2026, a federação pediu para a internet um programa parecido com o que o estado fez para a energia.</p>
+      <p><b>A intercooperação já está pronta.</b> A UniTi, central de tecnologia da informação, reúne cooperativas como Coamo, Cocamar, Lar, C.Vale, Copacol e Frísia, e tem a conectividade no campo entre seus eixos. No Paraná, torres da Claro estão sendo instaladas em áreas de cooperativas como a Lar.</p>
+      <p><b>O crédito tributário virou antena.</b> Paraná e Minas aceitam crédito acumulado de ICMS para financiar torres. Agroindústrias exportadoras costumam acumular esse crédito. <i>Hipótese a validar com o tributário de cada cooperativa:</i> parte desse saldo pode virar cobertura na área dos cooperados.</p>
+      <p><b>O modelo australiano cabe aqui.</b> O dinheiro chega ao produtor por meio de fornecedores credenciados, que respondem pela instalação. É o papel de curador do requisito 7, feito em escala, e a cooperativa é o ator com escala, confiança e cadastro para fazê-lo.</p>
+      <span class="fonte"><span class="tg t-v">Verificável</span>Lei 15.324/2026; Decreto MG 49.165/2026. <span class="tg t-d">Declaração</span>Fecoergs (MundoCoop); Coprel (Gazeta do Povo, 2026); Jornal do Comércio, 03/07/2026; UniTi (MundoCoop); Governo do Paraná (AEN).</span>
+    </div></div>
+
+    <div class="cap" id="c26"><div><div class="n">26</div></div><div>
+      <h3>Posição</h3>
+      <p>O campo brasileiro não precisa de mais um mapa nem de mais uma nuvem. Precisa de alguém que pegue o mapa, vá até a unidade, compare o que foi declarado com o que existe, dê ao dado uma chave comum e responda pelo caminho de ponta a ponta. A tecnologia está disponível e ficou mais barata. O que falta é dono.</p>
+      <p class="quote">Quando o fornecedor disser que a fazenda está coberta, quem confere que o dado chegou?</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- CONTAS -->
+<section class="alt" id="c27">
+  <div class="wrap narrow">
+    <div class="parte">27 · Contas e premissas</div>
+    <h2>Cada conta, com fórmula e origem</h2>
+    <div class="tabwrap card">
+      <table>
+        <tr><th>#</th><th>Conta</th><th>Fórmula</th><th>Resultado</th></tr>
+        <tr><td>C1</td><td>Custo por torre, TIM e CNH (MG)</td><td>R$ 77 mi ÷ 97</td><td class="num">≈ R$ 794 mil</td></tr>
+        <tr><td>C2</td><td>Área e custo por torre, mesmo projeto</td><td>1,5 mi ha ÷ 97; R$ 77 mi ÷ 1,5 mi ha</td><td class="num">≈ 15,5 mil ha; ≈ R$ 51/ha</td></tr>
+        <tr><td>C3</td><td>Área por torre, Vivo e CerradinhoBio</td><td>1,4 mi ha ÷ 14</td><td class="num">≈ 100 mil ha</td></tr>
+        <tr><td>C4</td><td>Cobertura total sobre área plantada, BP Bunge</td><td>3 mi ha ÷ 450 mil ha</td><td class="num">≈ 6,7×</td></tr>
+        <tr><td>C5</td><td>Distância da meta de 2026 da TIM</td><td>32 − 27,3 mi ha</td><td class="num">4,7 mi ha (14,7%)</td></tr>
+        <tr><td>C6</td><td>Participação da TIM na área estimada pela TIM</td><td>27,3 ÷ (80 + 300) mi ha</td><td class="num">≈ 7,2%</td></tr>
+        <tr><td>C7</td><td>Ordem de grandeza do cenário 2 de 2021</td><td>15.182 × R$ 794 mil (C1)</td><td class="num">≈ R$ 12 bi</td></tr>
+        <tr><td>C8</td><td>Estabelecimentos com internet em 2017</td><td>1.425.323 ÷ 5.073.324</td><td class="num">28,1%</td></tr>
+        <tr><td>C9</td><td>Starlink: declarado e registrado</td><td>1 mi (jan/2026) − 556 mil (nov/2025)</td><td class="num">≈ 444 mil</td></tr>
+        <tr><td>C10</td><td>Reembolso médio por produtor, Austrália</td><td>A$ 30,5 mi ÷ 2.900</td><td class="num">≈ A$ 10,5 mil</td></tr>
+        <tr><td>C11</td><td>Fibra por propriedade, Coprel</td><td>R$ 45 mi ÷ 14.500; 3.620 km ÷ 14.500</td><td class="num">≈ R$ 3,1 mil; ≈ 250 m</td></tr>
+        <tr><td>C12</td><td>Fibra por família, Marau</td><td>386,5 km ÷ 884</td><td class="num">≈ 437 m</td></tr>
+        <tr><td>C13</td><td>Custo por antena, Claro no Paraná</td><td>R$ 99,8 mi ÷ 378</td><td class="num">≈ R$ 264 mil</td></tr>
+        <tr><td>C14</td><td>Custo por site, Vivo no Paraná</td><td>R$ 192 mi ÷ 411</td><td class="num">≈ R$ 467 mil</td></tr>
+        <tr><td>C15</td><td>Subvenção por ERB, Santa Catarina</td><td>R$ 580 mi ÷ 688</td><td class="num">≈ R$ 843 mil</td></tr>
+        <tr><td>C16</td><td>Satélite no primeiro ano</td><td>R$ 189 × 12 + R$ 2.400; R$ 249 × 12 + R$ 2.400</td><td class="num">R$ 4.668; R$ 5.388</td></tr>
+        <tr><td>C17</td><td>Queda da velocidade do satélite ao longo do dia</td><td>1 − 90,6 ÷ 149,5</td><td class="num">≈ 39%</td></tr>
+        <tr><td>C18</td><td>Execução das torres do Paraná</td><td>359 ÷ (116 + 386)</td><td class="num">≈ 72%</td></tr>
+        <tr><td>C19</td><td>Soja coberta: Paraná contra Mato Grosso</td><td>72% ÷ 18,15%</td><td class="num">≈ 4×</td></tr>
+        <tr><td>C20</td><td>Variação da área coberta e do índice municipal</td><td>33,9 ÷ 18,7; 0,493 ÷ 0,455</td><td class="num">+81%; +8%</td></tr>
+      </table>
+    </div>
+    <h3 style="margin-top:28px">Premissas declaradas</h3>
+    <ul class="fontes">
+      <li>Todas as contas são <span class="tg t-e">Estimativa</span> e herdam a etiqueta do dado de origem. C1 a C4 e C13 a C15 partem de valores declarados.</li>
+      <li>C1, C13, C14 e C15 variam muito (R$ 264 mil a R$ 843 mil) porque misturam antena em estrutura existente, torre nova, subvenção parcial e investimento total. Não são comparáveis entre si sem o escopo de cada contrato.</li>
+      <li>C2 e C3 mostram que "hectare coberto" não é unidade comparável entre anúncios: cobertura efetiva e potencial de cobertura são coisas diferentes.</li>
+      <li>C7 aplica o custo de 2026 em Minas a um cenário nacional de 2021: só ordem de grandeza.</li>
+      <li>C16 usa preços de novembro de 2026, sem promoções, frete ou instalação; o plano de 100 Mbps só existe em áreas selecionadas.</li>
+      <li>C18 usa o total contratado de 502 torres (116 + 386); outras publicações citam 378 ou 382 torres da Claro.</li>
+      <li>Ficam fora das contas: operação, manutenção, energia, impostos e margem.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GLOSSÁRIO E FONTES -->
+<section id="c28">
+  <div class="wrap narrow">
+    <div class="parte">28 · Glossário e fontes</div>
+    <h2>Termos e referências</h2>
+    <div class="glos">
+      <div><b>700 MHz:</b> faixa de longo alcance, preferida para cobertura rural.</div>
+      <div><b>AEF:</b> fundação que certifica a conformidade ISOBUS entre marcas.</div>
+      <div><b>AU915 / Ato 14.448:</b> faixas de rádio para LoRaWAN no Brasil (902–907,5 e 915–928 MHz).</div>
+      <div><b>Backhaul:</b> ligação que leva o tráfego da antena até a rede da operadora.</div>
+      <div><b>CAR / SICAR:</b> Cadastro Ambiental Rural, registro georreferenciado dos imóveis.</div>
+      <div><b>DEC / FEC:</b> duração e frequência médias de interrupção de energia.</div>
+      <div><b>Borda (edge):</b> processamento feito na máquina ou no gateway, sem depender da nuvem.</div>
+      <div><b>FUST:</b> Fundo de Universalização dos Serviços de Telecomunicações.</div>
+      <div><b>ICR:</b> Indicador de Conectividade Rural (ConectarAGRO/UFV).</div>
+      <div><b>IDE:</b> índice de dado entregue, proposto neste estudo.</div>
+      <div><b>ISOBUS (ISO 11783):</b> padrão de comunicação entre trator e implemento.</div>
+      <div><b>LoRaWAN / NB-IoT / LTE-M:</b> redes de baixo consumo para sensores e máquinas.</div>
+      <div><b>MVNO:</b> operadora móvel virtual, que usa a rede de outra operadora.</div>
+      <div><b>Network slicing:</b> reserva de uma fatia da rede; exige 5G <i>standalone</i>.</div>
+      <div><b>Offline-first:</b> aplicativo que funciona sem rede e sincroniza depois.</div>
+      <div><b>Rede privativa:</b> rede celular dedicada a uma operação, com licença própria.</div>
+      <div><b>Risco de base:</b> distância entre o índice medido e a perda real na lavoura.</div>
+      <div><b>SLA:</b> nível de serviço contratado e a forma de medi-lo.</div>
+      <div><b>Uplink:</b> envio de dados do campo para a rede.</div>
+      <div><b>VBP:</b> Valor Bruto da Produção agropecuária.</div>
+    </div>
+
+    <div class="fontes">
+      <h4>Cobertura e índices</h4>
+      <ul>
+        <li>ConectarAGRO/UFV, Indicador de Conectividade Rural, abr/2025, e estudo da soja (2025). <a href="https://www.conectaragro.com.br/indicadordeconectividaderural/">conectaragro.com.br</a></li>
+        <li>Teletime, 30/04/2025 e 09/10/2024; Acaert, mai/2025; Canal Rural e Portal do Agronegócio (soja), 2025.</li>
+        <li>Cadernos de Agroecologia, ICR do Nordeste (dados ConectarAGRO 2023).</li>
+      </ul>
+      <h4>Domicílio, estabelecimento e produtor</h4>
+      <ul>
+        <li>IBGE, PNAD Contínua TIC 2023, 2024 e 2025 (02/07/2026). <a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47410-internet-chega-a-95-de-domicilios-do-pais-em-2025">Agência IBGE</a></li>
+        <li>IBGE, Censo Agropecuário 2017; Cepal, estudo sobre agricultura digital e agricultura familiar (2024); AgroAmigo Net (2025).</li>
+        <li>Banco do Brasil, "Mapa da Conectividade Rural", 3º tri/2025 (Globo Rural; BeefPoint, 20/01/2026).</li>
+        <li>ABMRA, 9ª Pesquisa Hábitos do Produtor Rural, set/2025 (Forbes Agro).</li>
+        <li>Acrimat (2022, O Presente Rural); Imea, jun/2021 (Forbes Agro, PwC).</li>
+        <li>McKinsey, "A mente do agricultor brasileiro 2024"; Embrapa, Sebrae e INPE (2020–2021).</li>
+      </ul>
+      <h4>Interoperabilidade e dados</h4>
+      <ul>
+        <li>ISO 11783; AEF, material institucional e base de certificação; Broto Notícias (2026).</li>
+        <li>Embrapa, rastreabilidade digital (2024) e plataforma AgroAPI; Lei 12.651/2012 (CAR).</li>
+      </ul>
+      <h4>Operadoras, empresas e satélite</h4>
+      <ul>
+        <li>TIM: Teletime (26/06/2024, 07/05/2024, 24/06/2025); AgFeed e Bloomberg Línea (2026).</li>
+        <li>Algar e Coruripe (Teletime, 15/06/2026); Vivo e CerradinhoBio (Baguete, 13/10/2026); TIM e CNH (Teletime, 26/05/2026).</li>
+        <li>Solis (Mobile Time, 17/12/2024; AgFeed); Sol (AgFeed); Datora/Arqia (AgFeed); Solinftec (Canal Rural; site).</li>
+        <li>CPQD, Projeto SemeAr (Teletime, 03/04/2023); SBrT 2024, rede 4G privativa no agronegócio; Unesp, LoRaWAN AU915.</li>
+        <li>Starlink: Anatel (Canaltech, nov/2026; Poder360, mar/2026); Ookla (Teletime 29/07/2026; DCD; Tecnoblog; Canaltech); preços (Compre Rural, 08/11/2026).</li>
+        <li>Pecuária: iBoi, UP2Tech (AgFeed); Instabov (TI Inside, 26/06/2026).</li>
+      </ul>
+      <h4>Políticas públicas e financiamento</h4>
+      <ul>
+        <li>Esalq/USP para o MAPA, "Cenários e perspectivas da conectividade para o agro", 19/05/2021.</li>
+        <li>BNDES, FUST (Agência Gov, 27/05/2025; Teletime, 27/08/2026); FUST Automático Crédito Conectividade. <a href="https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fust-automatico-conectividade">bndes.gov.br</a></li>
+        <li>Anatel, leilão de 700 MHz (Agência Gov, 04/05/2026); Anatel à ANTT (Teletime, 12/03/2024); MCom (Teletime, 25/10/2021).</li>
+        <li>Política Nacional de Conectividade em Rodovias (Teletime, 15/10/2026). <a href="https://teletime.com.br/15/10/2026/governo-conectividade-rodovias-2030/">link</a></li>
+        <li>Paraná, Programa Conectividade Rural (AEN, 2024–2025; Gazeta do Povo; NeoFeed); Minas, Alô, Minas! fase III e Decreto 49.165/2026; Goiás, Cidadão Tech Campo e Goiás +Digital; Santa Catarina, Lei 19.936/2026 (Sinal Bom).</li>
+        <li>Banco Mundial e IICA, AgriConnect (Teletime, 27/04/2026; IICA).</li>
+        <li>Lei 15.324/2026; Fecoergs, Coprel e UniTi (MundoCoop; Gazeta do Povo; Jornal do Comércio, 03/07/2026).</li>
+        <li>Cepea/Esalq e CNA, PIB do Agronegócio (05/08/2026); CNA, Radar Macroeconômico (28/08/2026).</li>
+        <li>Seguro paramétrico: Inmet (Notícias Agrícolas); Agrolink; Revista Apólice; O Estado de S. Paulo (09/11/2026).</li>
+      </ul>
+      <h4>Energia e internacional</h4>
+      <ul>
+        <li>Aneel, balanço de qualidade 2025; regras de emergência, out/2025.</li>
+        <li>Austrália, On Farm Connectivity Program (Department of Infrastructure; business.gov.au); FCC, Precision Ag Connectivity Task Force (2021, 2022, 2024).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RASTREABILIDADE -->
+<section class="alt" id="c29">
+  <div class="wrap narrow">
+    <div class="parte">29 · Rastreabilidade do estudo</div>
+    <h2>O que foi pedido, o que foi validado, onde está</h2>
+    <p class="mini">Este estudo partiu de perguntas do autor e de material levantado por pesquisa assistida. Cada item foi checado na fonte. O que não passou fica registrado aqui, com o motivo.</p>
+    <div class="tabwrap card">
+      <table>
+        <tr><th>Item</th><th>Situação</th><th>Onde</th></tr>
+        <tr><td>Cobertura 4G/5G, imóveis, café, cana, pivôs, soja</td><td><span class="status st-ok">Validado</span></td><td>01, 10, 12</td></tr>
+        <tr><td>PNAD rural, Censo 2017, ABMRA, Banco do Brasil (74,7%)</td><td><span class="status st-ok">Validado</span></td><td>03, 11</td></tr>
+        <tr><td>Interoperabilidade e chave única (gancho do artigo sobre nuvem)</td><td><span class="status st-ok">Validado</span></td><td>07, 20, 23</td></tr>
+        <tr><td>Projeto de campo, levantamento, Wi-Fi da casa, grande e pequeno</td><td><span class="status st-ok">Validado</span></td><td>03, 08, 21</td></tr>
+        <tr><td>Estabilidade e preço do satélite</td><td><span class="status st-ok">Validado</span></td><td>04, 15, 27</td></tr>
+        <tr><td>Perfil do agro conectado (técnico, financeiro, porte, região, atividade)</td><td><span class="status st-aj">Ajustado</span></td><td>13: distância das capitais trocada por ruralidade e proximidade de cidades e rodovias</td></tr>
+        <tr><td>PIB 2026, VBP Esalq/MAPA, FUST, FUST Automático, rodovias, 700 MHz</td><td><span class="status st-ok">Validado</span></td><td>09, 16</td></tr>
+        <tr><td>Iniciativas estaduais (PR, MG, GO, SC)</td><td><span class="status st-ok">Validado</span></td><td>02, 09, 16, 25</td></tr>
+        <tr><td>Radar Agtech (mais de 1.900)</td><td><span class="status st-aj">Ajustado</span></td><td>17: edição atual registra 2.075</td></tr>
+        <tr><td>Cooperativas (Fecoergs, Coprel, Lar, Coamo, Cocamar)</td><td><span class="status st-ok">Validado</span></td><td>08, 25: casos de conectividade da Coamo e da Cocamar aparecem via UniTi; não foram encontrados projetos próprios publicados</td></tr>
+        <tr><td>"Coplacana" como caso de rede</td><td><span class="status st-aj">Ajustado</span></td><td>O caso encontrado é da Coplana (Guariba), de rede interna; não entrou por ser material de fornecedor sem dado de campo</td></tr>
+        <tr><td>Empresas (Solinftec, Solis, Sol, Datora/Arqia, pecuária)</td><td><span class="status st-ok">Validado</span></td><td>02, 08, 17, 24, como declaração</td></tr>
+        <tr><td>Arquitetura agro-nativa, camadas, stack e checklist</td><td><span class="status st-ok">Incorporado</span></td><td>20, como modelo do autor; stack de produtos fica para estudo técnico próprio</td></tr>
+        <tr><td>Oportunidades (operação remota, integração, borda, kits, finanças)</td><td><span class="status st-ok">Incorporado</span></td><td>24, com evidência por linha</td></tr>
+        <tr><td>Austrália e Estados Unidos</td><td><span class="status st-ok">Validado</span></td><td>18</td></tr>
+        <tr><td>Encerramento da ConectarAGRO em 2026</td><td><span class="status st-no">Descartado</span></td><td>A fonte citada (ABAG, 14/10/2026) não diz isso; a associação segue ativa</td></tr>
+        <tr><td>Android em "95%" dos aparelhos do campo; "economia de 95%" com COG; "90% de banda" na borda; "90% das startups miram soja"; kit de "R$ 2 a 5 mil"</td><td><span class="status st-no">Descartado</span></td><td>Sem fonte verificável</td></tr>
+        <tr><td>Agronow como integradora de rede</td><td><span class="status st-no">Descartado</span></td><td>Não foi encontrada evidência de atuação como integradora de rede; a empresa é conhecida por monitoramento de lavouras por satélite</td></tr>
+        <tr><td>GeoJSON como padrão do OGC</td><td><span class="status st-aj">Ajustado</span></td><td>É padrão da IETF (RFC 7946)</td></tr>
+        <tr><td>Nuvem e IA nas pequenas e médias empresas</td><td><span class="status st-se">Série</span></td><td>Próximos episódios de O declarado e o real</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="autor">
+      <div class="selo"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0F2E1C" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V10"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 11c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M5 20h14"/></svg></div>
+      <div>
+        <h3 style="font-size:20px">Sobre o autor</h3>
+        <p style="font-size:15.5px">Kleber Nascimento passou 21 anos em telecom Tier-1 (Vivo/Telefônica, V.tal), validando a conformidade de dados entre sistemas OSS/BSS e a conectividade corporativa. A série <i>O declarado e o real</i> confronta o que se anuncia sobre conectividade, nuvem e IA com o que chega à operação.</p>
+        <p style="font-size:14.5px;margin-top:10px">Leia também: <a href="/estudos/cobre-lei-dos-postes/">Lei dos Postes</a> · <a href="/perfil/">Perfil</a> · <a href="https://www.linkedin.com/in/kleber-alexandre-barros-nascimento-0abb5424/">LinkedIn</a></p>
+      </div>
+    </div>
+    <p class="quote" style="margin-top:40px">Diligência técnica de conectividade, do inventário ao campo.</p>
+    <p><a href="/#contato">Vamos conversar</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Kleber Nascimento · Diligência de Integração Técnica · Arujá, SP · <a href="/">Voltar ao início</a></div>
+</footer>
+
+<script>
+(function(){
+  var g=document.getElementById('rows'); if(!g) return;
+  for(var i=0;i<=34;i++){
+    var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',600); l.setAttribute('y1',40); l.setAttribute('x2',-700+i*(2600/34)); l.setAttribute('y2',420);
+    g.appendChild(l);
+  }
+})();
+</script>
+
+<script data-goatcounter="https://kleber1011.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
