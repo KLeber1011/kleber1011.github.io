@@ -9,15 +9,15 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Cobertura não é disponibilidade: o que os números de conectividade no agro medem, e o que deixam de fora">
-<meta property="og:description" content="Estudo da série O declarado e o real: cobertura, dado sem chave, perfil do agro conectado, satélite, políticas públicas e sete requisitos para a cooperativa contratar conectividade que entrega o dado.">
+<meta property="og:description" content="Estudo da série O declarado e o real: cobertura, dado sem chave, perfil do agro conectado, satélite, políticas públicas e sete requisitos para a cooperativa contratar conectividade que entrega o dado. Estudo completo para download, 36 páginas.">
 <meta property="og:url" content="https://kleber1011.github.io/estudos/conectividade-agro/">
-<meta property="og:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro.jpg">
+<meta property="og:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cobertura não é disponibilidade: o que os números de conectividade no agro medem, e o que deixam de fora">
 <meta name="twitter:description" content="Estudo da série O declarado e o real: cobertura, dado sem chave, perfil do agro conectado, satélite, políticas públicas e sete requisitos para a cooperativa contratar conectividade que entrega o dado.">
-<meta name="twitter:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro.jpg">
+<meta name="twitter:image" content="https://kleber1011.github.io/assets/estudos/og-conectividade-agro-v2.jpg">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,9 +190,41 @@ footer a{color:var(--areia)}
 .status{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .st-ok{background:#2F6B43;color:#fff}.st-aj{background:#B6E26F;color:#0F2E1C}.st-no{background:#A0612C;color:#fff}.st-se{background:#DDD8C2;color:#0F2E1C}
 @media (max-width:860px){.niveis{grid-template-columns:1fr 1fr}.camadas div{grid-template-columns:1fr}}
+
+/* download, continuidade e topo */
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.bt{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;border:1.5px solid var(--lima);color:var(--areia)}
+.bt.cheio{background:var(--lima);color:var(--mata)}
+.bt.claro{border-color:var(--verde);color:var(--verde)}
+.bt.claro.cheio{background:var(--verde);color:var(--areia)}
+.acoes small{font-size:13px;opacity:.75}
+.fecho{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:#fff;border:1px solid var(--palha);border-left:6px solid var(--lima);border-radius:14px;padding:30px}
+.fecho h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.continua{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.continua a{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid var(--palha);border-radius:14px;padding:20px}
+.continua a:hover{border-color:var(--folha)}
+.continua .k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--folha);font-weight:700}
+.continua h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin:8px 0 6px}
+.continua p{font-size:14.5px;color:var(--cinza);line-height:1.45}
+.navfim{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:15px;font-weight:600}
+.topo-btn{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--mata);color:var(--lima);border:1.5px solid var(--lima);display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.topo-btn.on{opacity:.92;pointer-events:auto}
+@media (max-width:860px){.fecho{grid-template-columns:1fr}.continua{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:14mm 0 14mm 0}
+  @page:first{margin:0}
+  html{scroll-behavior:auto}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:15px}
+  .top,.crumb,.acoes,.topo-btn,.sem-print{display:none!important}
+  section,.escura,.alt{padding-top:36px!important;padding-bottom:36px!important}
+  figure,tr,.tile,.conclusoes li,.quote,.autor,.req>div,.niveis>div,.camadas>div,.barra,.fonte{break-inside:avoid}
+  .cap>div:first-child{break-after:avoid}
+  h2,h3,.parte{break-after:avoid}
+  a{text-decoration:none}
+}
 </style>
 </head>
-<body>
+<body id="topo">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">Kleber Nascimento</a>
@@ -221,6 +253,7 @@ footer a{color:var(--areia)}
     <h1>Cobertura não é <em>disponibilidade</em></h1>
     <p class="lede">O que os números de conectividade no campo medem, o que deixam de fora, por que o dado coletado nem sempre conversa com o resto, quem paga a antena e o que a cooperativa precisa exigir para que o dado saia da balança e chegue ao sistema.</p>
     <p class="meta">Kleber Nascimento · dezembro de 2026 · base: fontes públicas, premissas declaradas e modelos do autor identificados como tal</p>
+    <div class="acoes"><a class="bt cheio" href="../../assets/estudos/estudo-conectividade-agro.pdf" download data-goatcounter-click="download-agro-topo">Baixar o estudo (PDF, 36 páginas)</a><a class="bt" href="#sumario">Ir para o sumário</a><small>PDF · 2,2 MB · Português · Sem cadastro</small></div>
     <div class="heads">
       <div><b>+81%</b><p>foi o salto da área agrícola com 4G/5G em um ano. O índice médio por município subiu 8%.</p></div>
       <div><b>18%</b><p>da soja de Mato Grosso, o maior produtor, tem 4G/5G. No Paraná, 72%.</p></div>
@@ -274,7 +307,7 @@ footer a{color:var(--areia)}
       <div class="tile bg5"><b>2.075</b><p>agtechs no país, vendendo software para um campo coberto em um terço da área.</p></div>
     </div>
     <div class="narrow" style="margin-top:36px">
-      <div class="parte">Sumário</div>
+      <div class="parte" id="sumario">Sumário</div>
       <nav class="indice">
         <a href="#p1"><b>I</b>O problema</a>
         <a href="#c01"><b>01</b>O que o mapa diz, e o que não diz</a>
@@ -894,6 +927,26 @@ footer a{color:var(--areia)}
   </div>
 </section>
 
+<section class="sem-print" id="continue">
+  <div class="wrap">
+    <div class="fecho">
+      <div>
+        <div class="parte">Estudo completo</div>
+        <h2>Leve o estudo para a reunião da cooperativa.</h2>
+        <p>As 29 seções, as contas com premissas, o glossário, todas as fontes e a rastreabilidade de cada número, em PDF.</p>
+      </div>
+      <a class="bt claro cheio" href="../../assets/estudos/estudo-conectividade-agro.pdf" download data-goatcounter-click="download-agro-fim">Baixar o estudo (PDF, 36 p.)</a>
+    </div>
+    <div class="parte" style="margin-top:44px">Continue lendo</div>
+    <div class="continua">
+      <a href="/estudos/cobre-lei-dos-postes/" data-goatcounter-click="agro-para-postes"><div class="k">Estudo · Lei dos Postes</div><h3>O ninho de mafagafos não sai do poste nem por decreto</h3><p>Quem confere que o cabo que desceu é o que estava morto.</p></a>
+      <a href="/estudos/cobre-lei-dos-postes/adendo-financeiro/" data-goatcounter-click="agro-para-adendo"><div class="k">Adendo financeiro</div><h3>Quanto custa o ninho de mafagafos?</h3><p>Os números da Lei dos Postes lidos como receita, custo, passivo e caixa.</p></a>
+      <a href="/#estudos" data-goatcounter-click="agro-para-estudos"><div class="k">Todos os estudos</div><h3>O declarado e o real</h3><p>Os estudos e ensaios publicados no site.</p></a>
+    </div>
+    <div class="navfim"><a href="#topo">↑ Voltar ao topo</a><a href="#sumario">Sumário do estudo</a><a href="/">Página inicial</a></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <div class="autor">
@@ -910,8 +963,10 @@ footer a{color:var(--areia)}
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Kleber Nascimento · Diligência de Integração Técnica · Arujá, SP · <a href="/">Voltar ao início</a></div>
+  <div class="wrap">© 2026 Kleber Nascimento · Diligência de Integração Técnica · Arujá, SP · <a href="#topo">Voltar ao topo</a> · <a href="/">Página inicial</a></div>
 </footer>
+<a class="topo-btn" id="topoBtn" href="#topo" aria-label="Voltar ao topo">↑</a>
+<script>(function(){var b=document.getElementById("topoBtn");if(!b)return;function f(){b.classList.toggle("on",window.scrollY>1200)}window.addEventListener("scroll",f,{passive:true});f()})();</script>
 
 <script>
 (function(){
