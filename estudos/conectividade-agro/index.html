@@ -229,10 +229,7 @@ footer a{color:var(--areia)}
 .infog svg{position:relative;display:block;width:100%;height:auto}
 .infog-lista{display:none}
 .infog svg.mob{display:none}
-.hero-capa{position:absolute;right:24px;top:64px;width:250px;display:block;transform:rotate(2deg);box-shadow:0 24px 50px -18px rgba(0,0,0,.7);border:1px solid rgba(182,226,111,.35)}
-.hero-capa img{display:block;width:100%;height:auto}
-@media (min-width:1001px){.hero h1,.hero .lede{max-width:640px}}
-@media (max-width:1000px){.hero-capa{position:static;width:200px;margin:26px 0 0;transform:none}}
+
 @media (max-width:640px){
   .infog .lbl{display:none}
   .infog svg.desk{display:none}
@@ -241,7 +238,7 @@ footer a{color:var(--areia)}
   .infog-lista li{padding:8px 0;border-top:1px solid rgba(238,235,221,.2)}
   .infog-lista b{color:var(--lima)}
 }
-@media print{.hero-capa{display:none}.infog{break-inside:avoid}}
+@media print{.infog{break-inside:avoid}}
 
 /* fotos ilustrativas */
 .foto{margin:22px 0 6px}
@@ -256,6 +253,27 @@ footer a{color:var(--areia)}
 .foto .cred a{color:inherit}
 @media (max-width:640px){.foto-img{aspect-ratio:4/3}.chip{font-size:12px;padding:6px 11px}}
 @media print{.foto{display:none}}
+
+/* hero alinhado à capa */
+.hero svg.campo{display:none}
+.hero-foto{position:absolute;top:0;right:0;width:64%;height:auto;aspect-ratio:1932/1160;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,46,28,.35) 0,rgba(15,46,28,0) 55%)}
+.hero-foto{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+.hero .wrap{z-index:1;padding-bottom:80px}
+@media (max-width:860px){.hero .wrap{padding-bottom:56px}}
+.slogan{margin:26px 0 8px}
+.slogan p{font-size:clamp(30px,4.2vw,50px);line-height:1;font-weight:300;letter-spacing:-.02em}
+.slogan b{font-weight:800;color:var(--lima);letter-spacing:-.03em}
+.slogan .mas{font-size:clamp(24px,3vw,34px);font-weight:600;margin-top:14px}
+.slogan .pergunta{font-size:clamp(46px,8.2vw,104px);font-weight:800;color:#F4B942;letter-spacing:-.04em;line-height:.98;margin-left:-3px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);margin:18px 0 16px;max-width:760px}
+.hero .lede{max-width:620px}
+.heads div{background:rgba(15,46,28,.82)}
+@media (max-width:900px){
+  .hero-foto{width:100%;height:100%;aspect-ratio:auto;opacity:.42;-webkit-mask-composite:source-over;mask-composite:add;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+  .hero-foto .rede{display:none}
+}
+@media print{.hero-foto .rede{display:none}}
 </style>
 </head>
 <body id="topo">
@@ -267,6 +285,7 @@ footer a{color:var(--areia)}
 </header>
 
 <div class="hero">
+  <svg class="hero-foto" viewBox="0 0 1932 1160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="../../assets/estudos/agro/hero-colheitadeira.jpg" x="0" y="0" width="1932" height="1160" preserveAspectRatio="xMidYMid slice"/><g class="rede"><path d="M1720 260 Q1352.5 160 985 555" fill="none" stroke="#B6E26F" stroke-width="3" opacity=".9"/><circle cx="985" cy="555" r="16" fill="none" stroke="#B6E26F" stroke-width="3"/><circle cx="985" cy="555" r="6" fill="#B6E26F"/><path d="M1720 260 Q1540.0 160 1360 430" fill="none" stroke="#F4A261" stroke-width="3" stroke-dasharray="10 14" opacity=".85"/><circle cx="1360" cy="430" r="16" fill="none" stroke="#F4A261" stroke-width="3"/><circle cx="1360" cy="430" r="6" fill="#F4A261"/><path d="M1720 260 Q1640.0 160 1560 800" fill="none" stroke="#B6E26F" stroke-width="3" opacity=".9"/><circle cx="1560" cy="800" r="16" fill="none" stroke="#B6E26F" stroke-width="3"/><circle cx="1560" cy="800" r="6" fill="#B6E26F"/><g transform="translate(1050 470)"><rect width="338" height="40" rx="20" fill="rgba(9,28,16,.78)" stroke="#B6E26F" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#B6E26F"/><text x="34" y="27" font-family="Inter,sans-serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#EEEBDD">COLHEITADEIRA · SYNC OK</text></g><g transform="translate(1180 345)"><rect width="324" height="40" rx="20" fill="rgba(9,28,16,.78)" stroke="#F4A261" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#F4A261"/><text x="34" y="27" font-family="Inter,sans-serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#EEEBDD">BALANÇA 01 · SEM SINAL</text></g><g transform="translate(1420 860)"><rect width="192" height="40" rx="20" fill="rgba(9,28,16,.78)" stroke="#B6E26F" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#B6E26F"/><text x="34" y="27" font-family="Inter,sans-serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#EEEBDD">−98 dBm · 4G</text></g><g transform="translate(1720 260)" stroke="#EEEBDD" stroke-width="4" fill="none"><path d="M0 0 L-34 190 M0 0 L34 190 M-26 140 L26 140 M-18 90 L18 90 M-26 140 L18 90 M26 140 L-18 90"/><circle r="9" fill="#B6E26F" stroke="none"/><path d="M-30 -30 A42 42 0 0 1 30 -30" stroke="#B6E26F"/><path d="M-54 -52 A76 76 0 0 1 54 -52" stroke="#B6E26F" opacity=".55"/></g></g></svg>
   <svg class="campo" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="solo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2E1C" stop-opacity="0"/><stop offset="1" stop-color="#1D4A2E"/></linearGradient>
@@ -284,11 +303,11 @@ footer a{color:var(--areia)}
   <div class="wrap">
     <div class="crumb"><a href="/">Início</a> · <a href="/#estudos">Estudos</a> · Conectividade no agro</div>
     <div class="kicker"><span>Estudo · O declarado e o real</span> Conectividade no agro</div>
-    <h1>Cobertura não é <em>disponibilidade</em></h1>
+    <div class="slogan" aria-label="Agro é tech, agro é pop, agro é tudo. Mas agro é conectividade?"><p><b>AGRO</b> é tech</p><p><b>AGRO</b> é pop</p><p><b>AGRO</b> é tudo</p><p class="mas">Mas <b>AGRO</b> é</p><p class="pergunta">conectividade?</p></div>
+    <h1>Cobertura não é <em>disponibilidade.</em></h1>
     <p class="lede">O que os números de conectividade no campo medem, o que deixam de fora, por que o dado coletado nem sempre conversa com o resto, quem paga a antena e o que a cooperativa precisa exigir para que o dado saia da balança e chegue ao sistema.</p>
     <p class="meta">Kleber Nascimento · dezembro de 2026 · base: fontes públicas, premissas declaradas e modelos do autor identificados como tal</p>
-    <a class="hero-capa" href="../../assets/estudos/estudo-conectividade-agro.pdf" download data-goatcounter-click="download-agro-capa" aria-label="Baixar o estudo em PDF"><img src="../../assets/estudos/capa-estudo-conectividade-agro.jpg?v=2" width="1080" height="1527" alt="Capa do estudo: Agro é tech, Agro é pop, Agro é tudo. Mas Agro é conectividade? Cobertura não é disponibilidade."></a>
-    <div class="acoes"><a class="bt cheio" href="../../assets/estudos/estudo-conectividade-agro.pdf" download data-goatcounter-click="download-agro-topo">Baixar o estudo (PDF, 36 páginas)</a><a class="bt" href="#sumario">Ir para o sumário</a><small>PDF · 2,5 MB · Português · Sem cadastro</small></div>
+    <div class="acoes"><a class="bt cheio" href="../../assets/estudos/estudo-conectividade-agro.pdf" download data-goatcounter-click="download-agro-topo">Baixar o estudo (PDF, 36 páginas)</a><a class="bt" href="#sumario">Ir para o sumário</a><small>PDF · 2,8 MB · Português · Sem cadastro</small></div>
     <div class="heads">
       <div><b>+81%</b><p>foi o salto da área agrícola com 4G/5G em um ano. O índice médio por município subiu 8%.</p></div>
       <div><b>18%</b><p>da soja de Mato Grosso, o maior produtor, tem 4G/5G. No Paraná, 72%.</p></div>
